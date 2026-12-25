@@ -1,0 +1,43 @@
+{% import "macros/ui.njk" as ui %}
+<header class="panel-header d-print-none">
+  <button class="btn btn-icon d-lg-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#menu" aria-controls="menu" aria-label="Open menu">{{ icon("menu") }}</button>
+  <button class="search-button" type="button" data-bs-toggle="modal" data-bs-target="#search">
+    {{ icon("search") }}<span>Search orders, parts, customers</span><kbd>Ctrl K</kbd>
+  </button>
+  <button class="btn btn-icon ms-auto" type="button" data-toggle-theme aria-label="Switch between light and dark">
+    <span class="light-only">{{ icon("moon") }}</span><span class="dark-only">{{ icon("sun") }}</span>
+  </button>
+  <div class="dropdown">
+    <button class="btn btn-icon" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Notifications">
+      {{ icon("bell") }}<span class="notice-dot"></span>
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+      <p class="px-3 pt-1 mb-1 fs-5 fw-semibold">Notifications</p>
+      <ul class="list-unstyled mb-0">
+        {% for notice in [
+          { icon: "triangle-alert", tone: "danger", text: "W-2477 is late", note: "Harbour Cycles, Cork", href: "orders/W-2477.html" },
+          { icon: "package", tone: "warning", text: "Only 6 chains left", note: "11-speed, usually 80", href: "products.html" },
+          { icon: "truck", tone: "success", text: "Two vans leave today", note: "Lyon and Rome, Cork", href: "deliveries.html" }
+        ] %}
+        <li>
+          <a class="dropdown-item" href="{{ root }}{{ notice.href }}">
+            {{ ui.iconBox(notice.icon, notice.tone) }}
+            <span class="lh-sm">{{ notice.text }}<small class="d-block text-body-secondary">{{ notice.note }}</small></span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+  </div>
+  <div class="dropdown">
+    <button class="btn account-button" type="button" data-bs-toggle="dropdown" aria-expanded="false" aria-label="Mina Aldous, account">
+      {{ ui.avatar("Mina Aldous") }}{{ icon("chevron-down", 16) }}
+    </button>
+    <div class="dropdown-menu dropdown-menu-end">
+      <p class="px-3 pt-1 pb-3 mb-1 border-bottom fw-semibold lh-sm">Mina Aldous<small class="d-block fw-normal text-body-secondary">Warehouse lead</small></p>
+      <a class="dropdown-item" href="{{ root }}settings.html">{{ icon("settings") }}Settings</a>
+      <a class="dropdown-item" href="{{ root }}login.html">{{ icon("log-out") }}Sign out</a>
+    </div>
+  </div>
+  <a class="btn btn-primary new-order" href="{{ root }}orders/new.html">{{ icon("plus") }}<span>New order</span></a>
+</header>

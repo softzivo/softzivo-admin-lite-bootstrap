@@ -1,0 +1,14 @@
+{# Opens with Ctrl K or Command K. The list is in assets/js/search-list.js. #}
+<div class="modal search" id="search" tabindex="-1" aria-label="Search" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <input class="search-input" type="text" role="combobox" autocomplete="off" aria-label="Order, part, customer or page" aria-expanded="true" aria-controls="found" placeholder="Order, part, customer or page">
+      <ul class="search-results" id="found" role="listbox" aria-label="Results"></ul>
+      <p class="px-4 pb-4 mb-0 text-body-secondary" data-nothing hidden>Nothing found. Try an order number or a city.</p>
+      <template data-icon="Order">{{ icon("shopping-cart") }}</template>
+      <template data-icon="Part">{{ icon("package") }}</template>
+      <template data-icon="Customer">{{ icon("users") }}</template>
+      <template data-icon="Page">{{ icon("file-text") }}</template>
+    </div>
+  </div>
+</div>

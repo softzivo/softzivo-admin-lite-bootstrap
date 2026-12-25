@@ -1,0 +1,55 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Products{% endblock %}
+
+{% block main %}
+{{ ui.pageTitle("Products", products.length + " parts, " + lowStock.length + " running low") }}
+<div data-filter-list>
+  <div class="d-flex flex-wrap align-items-center gap-3 mb-4">
+    <input class="form-control filter-input" type="search" aria-label="Search parts" placeholder="Name or part number" data-filter-search>
+    <div class="segments" role="group" aria-label="Category" data-filter-by="category">
+      <button type="button" value="" aria-pressed="true">All</button>
+      {% for category, list in products | groupby("category") %}
+      <button type="button" value="{{ category }}" aria-pressed="false">{{ category }}</button>
+      {% endfor %}
+    </div>
+    <div class="filters ms-auto" role="group" aria-label="View" data-switch="view">
+      <button type="button" value="cards" aria-label="Show as cards" aria-pressed="true">{{ icon("layout-grid") }}</button>
+      <button type="button" value="rows" aria-label="Show as rows" aria-pressed="false">{{ icon("list") }}</button>
+    </div>
+  </div>
+  <p class="visually-hidden" role="status"><span data-filter-count>{{ products.length }}</span> parts</p>
+  <div class="card empty" data-filter-empty hidden>
+    <p class="fw-semibold">No parts match</p>
+    <div><button class="btn btn-light" type="button" data-filter-clear>Show all parts</button></div>
+  </div>
+
+  <ul class="row row-cols-2 row-cols-md-3 row-cols-xl-4 g-3 g-xl-4 list-unstyled" data-view="cards">
+    {% for part in products %}
+    <li class="col" data-item="{{ part.name }} {{ part.sku }}" data-category="{{ part.category }}">
+      <div class="card h-100 overflow-hidden">
+        <img class="part" src="assets/parts/{{ part.kind }}.svg" width="240" height="144" alt="">
+        <div class="card-body d-flex flex-column p-3">
+          <p class="mb-0 lh-sm fw-semibold">{{ part.name }}</p>
+          <p class="small text-body-secondary">{{ part.sku }}</p>
+          <p class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-auto mb-0 fs-5 fw-bold number">{{ formatMoney(part.price) }}{{ ui.status(stockLevel(part)) }}</p>
+        </div>
+      </div>
+    </li>
+    {% endfor %}
+  </ul>
+
+  <ul class="list-group list-group-flush card px-3" data-view="rows" hidden>
+    {% for part in products %}
+    <li class="list-group-item d-flex align-items-center gap-3" data-item="{{ part.name }} {{ part.sku }}" data-category="{{ part.category }}">
+      <img class="part-small" src="assets/parts/{{ part.kind }}.svg" width="48" height="48" alt="">
+      <span class="flex-grow-1 lh-sm fw-semibold">{{ part.name }}<small class="d-block fw-normal text-body-secondary">{{ part.sku }}</small></span>
+      <span class="stock small text-body-secondary d-none d-sm-block"><span class="d-block mb-1">{{ part.left }} of {{ part.usual }}</span>{{ ui.meter(part.left if part.left < part.usual else part.usual, part.usual, "chart-1" if stockLevel(part) == "In stock" else "chart-3") }}</span>
+      <span class="stock-status">{{ ui.status(stockLevel(part)) }}</span>
+      <span class="price fw-semibold number">{{ formatMoney(part.price) }}</span>
+    </li>
+    {% endfor %}
+  </ul>
+</div>
+{% endblock %}

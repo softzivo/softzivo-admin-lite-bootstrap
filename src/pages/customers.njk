@@ -1,0 +1,23 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Customers{% endblock %}
+
+{% block main %}
+{{ ui.pageTitle("Customers", "Numbers are for the last 12 months") }}
+<ul class="row row-cols-1 row-cols-md-2 row-cols-xl-3 g-3 g-xl-4 list-unstyled">
+  {% for customer in mostFirst(customers, "spent") %}
+  <li class="col">
+    <div class="card card-body h-100">
+      <p class="fs-5 mb-0">{{ ui.person(customer.name, customer.city + ", " + customer.country) }}</p>
+      <dl class="row g-2 mt-3 mb-3">
+        {% for fact in [["Bought", formatWholeMoney(customer.spent)], ["Orders", customer.orders], ["Since", customer.since]] %}
+        <div class="col-4"><dt class="small fw-normal text-body-secondary">{{ fact[0] }}</dt><dd class="mb-0 fs-5 fw-bold number">{{ fact[1] }}</dd></div>
+        {% endfor %}
+      </dl>
+      <p class="d-flex justify-content-between pt-3 mt-auto mb-0 border-top">{{ customer.contact }}<a class="more" href="mailto:{{ customer.email }}">{{ icon("mail", 16) }} Write</a></p>
+    </div>
+  </li>
+  {% endfor %}
+</ul>
+{% endblock %}

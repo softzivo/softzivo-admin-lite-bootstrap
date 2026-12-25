@@ -1,0 +1,122 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+{% import "macros/charts.njk" as charts %}
+
+{% block title %}Overview{% endblock %}
+
+{% block main %}
+{% set late = (orders | groupby("status")).Late.length %}
+{% call ui.pageTitle("Good morning, Mina", "Thursday, March 12. " + late + " orders are late and " + lowStock.length + " parts are running low.") %}
+<div class="segments" role="group" aria-label="Period" data-switch="period">
+  {% for key, period in periods %}
+  <button type="button" value="{{ key }}" aria-pressed="{{ loop.first }}">{{ period.label }}</button>
+  {% endfor %}
+</div>
+{% endcall %}
+
+{# Every period is in the page. The buttons above show one of them. #}
+{% for key, period in periods %}
+{% set sales = sum(period.sales) %}
+{% set salesBefore = sum(period.salesBefore) %}
+{% set count = sum(period.orders) %}
+{% set countBefore = sum(period.ordersBefore) %}
+{% set figures = [
+  { label: "Sales", value: formatWholeMoney(sales), change: percent(sales, salesBefore), line: period.sales },
+  { label: "Orders", value: thousands(count), change: percent(count, countBefore), line: period.orders },
+  { label: "Average order", value: formatWholeMoney(sales / count), change: percent(sales / count, salesBefore / countBefore), line: divide(period.sales, period.orders) },
+  { label: "Became late", value: sum(period.late), change: percent(sum(period.late), period.lateBefore), line: period.late, lessIsGood: true }
+] %}
+<dl class="row g-3 g-xl-4 mb-3 mb-xl-4" data-period="{{ key }}"{{ "" if loop.first else " hidden" }}>
+  {% for f in figures %}
+  {% set good = f.change <= 0 if f.lessIsGood else f.change >= 0 %}
+  <div class="col-6 col-xl-3">
+    <div class="card card-body figure-card">
+      <dt>{{ f.label }} <span class="{{ 'text-success-emphasis' if good else 'text-danger-emphasis' }}">{{ icon("arrow-up" if f.change >= 0 else "arrow-down", 14) }}<span class="visually-hidden">{{ "up" if f.change >= 0 else "down" }} </span>{{ f.change | abs }}%</span></dt>
+      <dd>{{ f.value }}{{ charts.spark(f.line, "chart-3" if f.lessIsGood else "chart-1") }}</dd>
+    </div>
+  </div>
+  {% endfor %}
+</dl>
+{% endfor %}
+
+<div class="row g-3 g-xl-4">
+  <div class="col-lg-8">
+    <section class="card card-body h-100">
+      {% for key, period in periods %}
+      {% set sales = sum(period.sales) %}
+      {% set change = percent(sales, sum(period.salesBefore)) %}
+      <div data-period="{{ key }}"{{ "" if loop.first else " hidden" }}>
+        <h2 class="card-title">{{ formatWholeMoney(sales) }} sold {{ period.title }}</h2>
+        <p class="card-note">{{ change | abs }}% {{ "more" if change >= 0 else "less" }} than the period before</p>
+        {{ charts.area("Sales", period.ticks, period.sales, period.salesBefore) }}
+      </div>
+      {% endfor %}
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card card-body h-100">
+      <h2 class="card-title">Sales by category</h2>
+      <p class="card-note">Last 7 days</p>
+      {{ charts.ringChart(categorySales, "$23.5k") }}
+    </section>
+  </div>
+
+  <div class="col-12">
+    <section class="card card-body">
+      <div class="d-flex justify-content-between"><h2 class="card-title">Latest orders</h2><a class="more" href="orders.html">All orders</a></div>
+      <ul class="list-group list-group-flush">
+        {% for order in orders.slice(0, 5) %}
+        <li class="list-group-item list-group-item-action">
+          <div class="row align-items-center gx-3 gy-1">
+            <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+              {{ ui.avatar(order.customer) }}
+              <span class="lh-sm fw-semibold"><a class="stretched-link text-reset text-decoration-none" href="orders/{{ order.id }}.html">{{ order.customer }}</a><small class="d-block fw-normal text-body-secondary">{{ order.city }}</small></span>
+            </div>
+            <span class="col-sm-2 d-none d-sm-block text-body-secondary number">{{ order.id }}</span>
+            <span class="col-sm-2 d-none d-sm-block text-body-secondary">{{ formatDate(order.placed) }}</span>
+            <span class="col-sm-2 order-last order-sm-0">{{ ui.status(order.status) }}</span>
+            <span class="col-4 col-sm-2 text-end fw-semibold number">{{ formatMoney(order.total) }}</span>
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+
+  <div class="col-lg-4">
+    <section class="card card-body h-100">
+      <div class="d-flex justify-content-between mb-3"><h2 class="card-title">Running low</h2><a class="more" href="products.html">All parts</a></div>
+      <ul class="list-unstyled vstack gap-3 mb-0">
+        {% for part in lowStock %}
+        <li>
+          <div class="d-flex justify-content-between gap-3 mb-2"><span>{{ part.name }}</span><span class="fw-semibold text-nowrap number">{{ part.left }} of {{ part.usual }}</span></div>
+          {{ ui.meter(part.left, part.usual, "chart-3" if part.left < part.usual / 10 else "chart-2") }}
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card card-body h-100">
+      <h2 class="card-title">Best customers</h2>
+      <p class="card-note">Last 12 months</p>
+      <ul class="list-unstyled vstack gap-3 mb-0">
+        {% for customer in mostFirst(customers, "spent").slice(0, 4) %}
+        <li class="d-flex align-items-center justify-content-between">{{ ui.person(customer.name, customer.orders + " orders") }}<span class="fw-semibold number">{{ formatWholeMoney(customer.spent) }}</span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+  <div class="col-lg-4">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Activity</h2>
+      {% set look = { shipped: ["truck", "success"], late: ["triangle-alert", "danger"], stock: ["package", "warning"], customer: ["user-round", "primary"] } %}
+      <ul class="list-unstyled vstack gap-3 mb-0">
+        {% for a in activity %}
+        <li class="d-flex align-items-center gap-3">{{ ui.iconBox(look[a.kind][0], look[a.kind][1]) }}<span class="lh-sm">{{ a.text }}<small class="d-block text-body-secondary">{{ a.when }}</small></span></li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

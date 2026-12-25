@@ -1,0 +1,16 @@
+{% extends "layouts/account.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Sign in{% endblock %}
+{% block heading %}Sign in to Freewheel{% endblock %}
+{% block intro %}Any email and password work in this demo.{% endblock %}
+
+{% block form %}
+{# data-demo only opens the panel. Remove it and set `action` to your server's address before you go live. #}
+<form class="vstack gap-4" method="post" data-demo data-demo-to="index.html">
+  <div>{{ ui.field("email", "Email", "email", attributes='autocomplete="email" required') }}</div>
+  <div>{{ ui.field("password", "Password", "password", attributes='autocomplete="current-password" required') }}</div>
+  <button class="btn btn-primary" type="submit">Sign in</button>
+</form>
+<p class="d-flex flex-wrap justify-content-between gap-3 mt-4"><a class="more" href="register.html">Create an account</a><a class="more" href="forgot-password.html">Forgot password?</a></p>
+{% endblock %}

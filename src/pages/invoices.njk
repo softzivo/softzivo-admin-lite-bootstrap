@@ -1,0 +1,33 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Invoices{% endblock %}
+
+{% block main %}
+{% set byStatus = invoices | groupby("status") %}
+{% set open = sum(orderTotals(byStatus.Open)) + sum(orderTotals(byStatus.Overdue)) %}
+{{ ui.pageTitle("Invoices", formatMoney(open) + " is still to be paid") }}
+<dl class="row g-3 g-xl-4 mb-4">
+  {% for status in ["Paid", "Open", "Overdue"] %}
+  <div class="col-4">
+    <div class="card card-body h-100"><dt>{{ ui.status(status) }}</dt><dd class="invoice-total number">{{ formatMoney(sum(orderTotals(byStatus[status]))) }}</dd></div>
+  </div>
+  {% endfor %}
+</dl>
+<div class="card table-responsive p-2" tabindex="0" role="region" aria-label="Invoices">
+  <table class="table table-hover">
+    <thead><tr><th scope="col">Invoice</th><th scope="col">Customer</th><th scope="col">Due</th><th scope="col">Status</th><th scope="col" class="text-end">Amount</th></tr></thead>
+    <tbody>
+      {% for invoice in invoices %}
+      <tr>
+        <th scope="row"><a class="number" href="invoices/{{ invoice.id }}.html">{{ invoice.id }}</a></th>
+        <td>{{ invoice.order.customer }}</td>
+        <td class="text-nowrap">{{ formatDate(invoice.due) }}</td>
+        <td>{{ ui.status(invoice.status) }}</td>
+        <td class="text-end number">{{ formatMoney(invoice.order.total) }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+{% endblock %}

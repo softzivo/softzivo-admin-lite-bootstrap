@@ -1,0 +1,47 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+{% import "macros/charts.njk" as charts %}
+
+{% block title %}Reports{% endblock %}
+
+{% block main %}
+{% set year = periods.year %}
+{% set sales = sum(year.sales) %}
+{% set byCountry = mostFirst(customersByCountry, "value") %}
+{{ ui.pageTitle("Reports", "April to March") }}
+<div class="row g-3 g-xl-4">
+  <div class="col-12">
+    <section class="card card-body">
+      <h2 class="card-title">{{ formatWholeMoney(sales) }} sold in 12 months</h2>
+      <p class="card-note">{{ year.ticks[year.sales.indexOf(largest(year.sales))] }} was the best month</p>
+      {{ charts.area("Sales per month", year.ticks, year.sales, year.salesBefore) }}
+    </section>
+  </div>
+  <div class="col-lg-6 vstack gap-3 gap-xl-4">
+    <section class="card card-body flex-grow-0">
+      <h2 class="card-title">Orders per month</h2>
+      <p class="card-note">{{ thousands(sum(year.orders)) }} in total</p>
+      {{ charts.columns(year.ticks, year.orders) }}
+    </section>
+    <section class="card card-body">
+      <h2 class="card-title mb-3">What sold last week</h2>
+      {{ charts.ringChart(categorySales, "$23.5k") }}
+    </section>
+  </div>
+  <div class="col-lg-6 vstack gap-3 gap-xl-4">
+    <section class="card card-body flex-grow-0">
+      <h2 class="card-title">{{ byCountry[0].name }} buys the most</h2>
+      <p class="card-note">Eight biggest customers, by country</p>
+      {{ charts.bars(byCountry) }}
+    </section>
+    <section class="card card-body">
+      <h2 class="card-title mb-3">In short</h2>
+      <ul class="short fs-5">
+        <li>Sales grew {{ percent(sales, sum(year.salesBefore)) }}% against the year before.</li>
+        <li>An average order is worth {{ formatWholeMoney(sales / sum(year.orders)) }}.</li>
+        <li>Drivetrain parts are {{ (categorySales[0].value / 23480 * 100) | round }}% of last week’s sales.</li>
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

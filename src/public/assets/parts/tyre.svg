@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120">
+  <rect width="120" height="120" fill="#dfe6e9" />
+
+  <circle cx="60" cy="60" r="38" fill="none" stroke="#14252d" stroke-width="14" />
+  <circle cx="101" cy="60" r="2" fill="#5b7f95" />
+  <circle cx="99.8" cy="69.8" r="2" fill="#5b7f95" />
+  <circle cx="96.3" cy="79.1" r="2" fill="#5b7f95" />
+  <circle cx="90.7" cy="87.2" r="2" fill="#5b7f95" />
+  <circle cx="83.3" cy="93.7" r="2" fill="#5b7f95" />
+  <circle cx="74.5" cy="98.3" r="2" fill="#5b7f95" />
+  <circle cx="64.9" cy="100.7" r="2" fill="#5b7f95" />
+  <circle cx="55.1" cy="100.7" r="2" fill="#5b7f95" />
+  <circle cx="45.5" cy="98.3" r="2" fill="#5b7f95" />
+  <circle cx="36.7" cy="93.7" r="2" fill="#5b7f95" />
+  <circle cx="29.3" cy="87.2" r="2" fill="#5b7f95" />
+  <circle cx="23.7" cy="79.1" r="2" fill="#5b7f95" />
+  <circle cx="20.2" cy="69.8" r="2" fill="#5b7f95" />
+  <circle cx="19" cy="60" r="2" fill="#5b7f95" />
+  <circle cx="20.2" cy="50.2" r="2" fill="#5b7f95" />
+  <circle cx="23.7" cy="40.9" r="2" fill="#5b7f95" />
+  <circle cx="29.3" cy="32.8" r="2" fill="#5b7f95" />
+  <circle cx="36.7" cy="26.3" r="2" fill="#5b7f95" />
+  <circle cx="45.5" cy="21.7" r="2" fill="#5b7f95" />
+  <circle cx="55.1" cy="19.3" r="2" fill="#5b7f95" />
+  <circle cx="64.9" cy="19.3" r="2" fill="#5b7f95" />
+  <circle cx="74.5" cy="21.7" r="2" fill="#5b7f95" />
+  <circle cx="83.3" cy="26.3" r="2" fill="#5b7f95" />
+  <circle cx="90.7" cy="32.8" r="2" fill="#5b7f95" />
+  <circle cx="96.3" cy="40.9" r="2" fill="#5b7f95" />
+  <circle cx="99.8" cy="50.2" r="2" fill="#5b7f95" />
+  <circle cx="60" cy="60" r="30" fill="none" stroke="#e0a030" stroke-width="3" />
+</svg>

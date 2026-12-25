@@ -1,0 +1,25 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}New order{% endblock %}
+
+{% block main %}
+{{ ui.pageTitle("New order") }}
+{# assets/js/app.js checks the fields and shows each data-error under its field. #}
+<form class="card card-body form-card" method="post" novalidate data-check>
+  <div role="status"><p class="alert alert-success" data-done hidden>Order created for <span data-value-of="customer"></span>.</p></div>
+  <div class="row g-4">
+    <div class="col-12">
+      <label for="customer" class="form-label">Customer</label>
+      <select id="customer" name="customer" class="form-select" required data-error="Choose who the order is for.">
+        <option value="">Choose a customer</option>
+        {% for c in customers %}<option value="{{ c.name }}">{{ c.name }}, {{ c.city }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-12">{{ ui.field("part", "Part", hint="Name or part number", error="Enter a part name or number.", attributes='required pattern=".*\\S.*"') }}</div>
+    <div class="col-sm-6">{{ ui.field("quantity", "Quantity", error="Enter a whole number, 1 or more.", attributes='inputmode="numeric" required pattern="0*[1-9][0-9]*"') }}</div>
+    <div class="col-sm-6">{{ ui.field("ship", "Ship by", "date", error="Choose a ship date.", attributes="required") }}</div>
+  </div>
+  <div class="mt-4"><button class="btn btn-primary" type="submit">Create order</button></div>
+</form>
+{% endblock %}

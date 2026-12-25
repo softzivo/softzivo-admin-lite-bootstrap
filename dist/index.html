@@ -1,0 +1,1428 @@
+<!doctype html>
+<html lang="en" data-root="">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Overview | Freewheel</title>
+    <meta name="description" content="Orders, stock and customers for a bicycle parts wholesaler." />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="assets/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="assets/css/theme.css" />
+
+    <script src="assets/js/color-mode.js"></script>
+  </head>
+  <body>
+    <a class="skip-link btn btn-primary" href="#main">Skip to content</a>
+    <div class="panel-layout">
+      <div class="menu offcanvas-lg offcanvas-start d-print-none" id="menu" tabindex="-1" aria-label="Menu">
+        <div class="d-flex align-items-center justify-content-between">
+          <a class="menu-logo" href="index.html">
+            <svg
+              width="28"
+              height="28"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9.5" />
+              <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+              <path d="M12 2.5v7.3M12 14.2v7.3M2.5 12h7.3M14.2 12h7.3" />
+            </svg>
+            Freewheel
+          </a>
+          <button
+            class="btn btn-icon text-white d-lg-none"
+            type="button"
+            data-bs-dismiss="offcanvas"
+            data-bs-target="#menu"
+            aria-label="Close menu"
+          >
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M18 6 6 18" />
+              <path d="m6 6 12 12" />
+            </svg>
+          </button>
+        </div>
+        <nav aria-label="Main">
+          <p class="menu-title">Work</p>
+          <ul class="nav nav-pills flex-column">
+            <li class="nav-item">
+              <a class="nav-link active" href="index.html" aria-current="page">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8" />
+                  <path
+                    d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"
+                  /></svg
+                >Overview
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="orders.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+                  <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+                  <circle cx="18" cy="20" r="2" />
+                  <circle cx="8" cy="20" r="2" /></svg
+                >Orders <span class="menu-count">12<span class="visually-hidden"> to deal with</span></span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="products.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+                  />
+                  <path d="M12 22V12" />
+                  <polyline points="3.29 7 12 12 20.71 7" />
+                  <path d="m7.5 4.27 9 5.15" /></svg
+                >Products
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="customers.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                  <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+                  <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                  <circle cx="9" cy="7" r="4" /></svg
+                >Customers
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="invoices.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+                  />
+                  <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+                  <path d="M10 9H8" />
+                  <path d="M16 13H8" />
+                  <path d="M16 17H8" /></svg
+                >Invoices
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="deliveries.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M8 2v3" />
+                  <path d="M16 2v3" />
+                  <rect x="3" y="3" width="18" height="18" rx="2" />
+                  <path d="M3 9h18" />
+                  <path d="M8 13h.01" />
+                  <path d="M12 13h.01" />
+                  <path d="M16 13h.01" />
+                  <path d="M8 17h.01" />
+                  <path d="M12 17h.01" />
+                  <path d="M16 17h.01" /></svg
+                >Deliveries
+              </a>
+            </li>
+          </ul>
+          <p class="menu-title">More</p>
+          <ul class="nav nav-pills flex-column">
+            <li class="nav-item">
+              <a class="nav-link" href="reports.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M3 3v16a2 2 0 0 0 2 2h16" />
+                  <path d="M18 17V9" />
+                  <path d="M13 17V5" />
+                  <path d="M8 17v-3" /></svg
+                >Reports
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="components.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <rect width="7" height="7" x="3" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="3" rx="1" />
+                  <rect width="7" height="7" x="14" y="14" rx="1" />
+                  <rect width="7" height="7" x="3" y="14" rx="1" /></svg
+                >Components
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="settings.html">
+                <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                  />
+                  <circle cx="12" cy="12" r="3" /></svg
+                >Settings
+              </a>
+            </li>
+          </ul>
+        </nav>
+        <p class="menu-note">Sample data. Nothing you do here is saved.</p>
+      </div>
+      <div class="panel-content">
+        <header class="panel-header d-print-none">
+          <button
+            class="btn btn-icon d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#menu"
+            aria-controls="menu"
+            aria-label="Open menu"
+          >
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M4 5h16" />
+              <path d="M4 12h16" />
+              <path d="M4 19h16" />
+            </svg>
+          </button>
+          <button class="search-button" type="button" data-bs-toggle="modal" data-bs-target="#search">
+            <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m21 21-4.34-4.34" />
+              <circle cx="11" cy="11" r="8" /></svg
+            ><span>Search orders, parts, customers</span><kbd>Ctrl K</kbd>
+          </button>
+          <button
+            class="btn btn-icon ms-auto"
+            type="button"
+            data-toggle-theme
+            aria-label="Switch between light and dark"
+          >
+            <span class="light-only"
+              ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path
+                  d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"
+                /></svg></span
+            ><span class="dark-only"
+              ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="4" />
+                <path d="M12 2v2" />
+                <path d="M12 20v2" />
+                <path d="m4.93 4.93 1.41 1.41" />
+                <path d="m17.66 17.66 1.41 1.41" />
+                <path d="M2 12h2" />
+                <path d="M20 12h2" />
+                <path d="m6.34 17.66-1.41 1.41" />
+                <path d="m19.07 4.93-1.41 1.41" /></svg
+            ></span>
+          </button>
+          <div class="dropdown">
+            <button
+              class="btn btn-icon"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Notifications"
+            >
+              <svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M10.268 21a2 2 0 0 0 3.464 0" />
+                <path
+                  d="M3.262 15.326A1 1 0 0 0 4 17h16a1 1 0 0 0 .74-1.673C19.41 13.956 18 12.499 18 8A6 6 0 0 0 6 8c0 4.499-1.411 5.956-2.738 7.326"
+                /></svg
+              ><span class="notice-dot"></span>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <p class="px-3 pt-1 mb-1 fs-5 fw-semibold">Notifications</p>
+              <ul class="list-unstyled mb-0">
+                <li>
+                  <a class="dropdown-item" href="orders/W-2477.html">
+                    <span class="icon-box bg-danger-subtle text-danger-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                        <path d="M12 9v4" />
+                        <path d="M12 17h.01" /></svg
+                    ></span>
+                    <span class="lh-sm"
+                      >W-2477 is late<small class="d-block text-body-secondary">Harbour Cycles, Cork</small></span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="products.html">
+                    <span class="icon-box bg-warning-subtle text-warning-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+                        />
+                        <path d="M12 22V12" />
+                        <polyline points="3.29 7 12 12 20.71 7" />
+                        <path d="m7.5 4.27 9 5.15" /></svg
+                    ></span>
+                    <span class="lh-sm"
+                      >Only 6 chains left<small class="d-block text-body-secondary">11-speed, usually 80</small></span
+                    >
+                  </a>
+                </li>
+                <li>
+                  <a class="dropdown-item" href="deliveries.html">
+                    <span class="icon-box bg-success-subtle text-success-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                        <path d="M15 18H9" />
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                        <circle cx="17" cy="18" r="2" />
+                        <circle cx="7" cy="18" r="2" /></svg
+                    ></span>
+                    <span class="lh-sm"
+                      >Two vans leave today<small class="d-block text-body-secondary">Lyon and Rome, Cork</small></span
+                    >
+                  </a>
+                </li>
+              </ul>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button
+              class="btn account-button"
+              type="button"
+              data-bs-toggle="dropdown"
+              aria-expanded="false"
+              aria-label="Mina Aldous, account"
+            >
+              <span class="avatar" style="background-color: #0a6570" aria-hidden="true">MA</span
+              ><svg class="icon" width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="m6 9 6 6 6-6" />
+              </svg>
+            </button>
+            <div class="dropdown-menu dropdown-menu-end">
+              <p class="px-3 pt-1 pb-3 mb-1 border-bottom fw-semibold lh-sm">
+                Mina Aldous<small class="d-block fw-normal text-body-secondary">Warehouse lead</small>
+              </p>
+              <a class="dropdown-item" href="settings.html"
+                ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path
+                    d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"
+                  />
+                  <circle cx="12" cy="12" r="3" /></svg
+                >Settings</a
+              >
+              <a class="dropdown-item" href="login.html"
+                ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="m16 17 5-5-5-5" />
+                  <path d="M21 12H9" />
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" /></svg
+                >Sign out</a
+              >
+            </div>
+          </div>
+          <a class="btn btn-primary new-order" href="orders/new.html"
+            ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M5 12h14" />
+              <path d="M12 5v14" /></svg
+            ><span>New order</span></a
+          >
+        </header>
+        <main id="main">
+          <header class="page-title">
+            <div>
+              <h1>Good morning, Mina</h1>
+              <p>Thursday, March 12. 5 orders are late and 3 parts are running low.</p>
+            </div>
+            <div class="segments" role="group" aria-label="Period" data-switch="period">
+              <button type="button" value="week" aria-pressed="true">7 days</button>
+              <button type="button" value="month" aria-pressed="false">30 days</button>
+              <button type="button" value="year" aria-pressed="false">12 months</button>
+            </div>
+          </header>
+
+          <dl class="row g-3 g-xl-4 mb-3 mb-xl-4" data-period="week">
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Sales
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>11%</span
+                  >
+                </dt>
+                <dd>
+                  $23,480<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,17.5 16.0,28.5 30.0,32.0 44.0,10.2 58.0,12.4 72.0,7.1 86.0,4.0"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Orders
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>6%</span
+                  >
+                </dt>
+                <dd>
+                  148<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,16.9 16.0,27.7 30.0,32.0 44.0,10.5 58.0,11.5 72.0,7.2 86.0,4.0"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Average order
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>4%</span
+                  >
+                </dt>
+                <dd>
+                  $159<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,15.9 16.0,32.0 30.0,7.9 44.0,4.0 58.0,16.7 72.0,5.1 86.0,6.6"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Became late
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" /></svg
+                    ><span class="visually-hidden">down </span>25%</span
+                  >
+                </dt>
+                <dd>
+                  3<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,32.0 16.0,4.0 30.0,32.0 44.0,32.0 58.0,4.0 72.0,4.0 86.0,32.0"
+                      stroke="var(--chart-3)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+          </dl>
+          <dl class="row g-3 g-xl-4 mb-3 mb-xl-4" data-period="month" hidden>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Sales
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>12%</span
+                  >
+                </dt>
+                <dd>
+                  $105,839<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,10.9 4.9,14.0 7.8,20.9 10.7,21.1 13.6,32.0 16.5,26.6 19.4,15.7 22.3,16.8 25.2,9.3 28.1,15.4 31.0,27.5 33.9,23.4 36.8,25.8 39.7,19.3 42.6,6.6 45.4,13.3 48.3,14.5 51.2,19.2 54.1,29.8 57.0,19.8 59.9,14.7 62.8,12.4 65.7,4.0 68.6,15.3 71.5,21.8 74.4,19.8 77.3,24.5 80.2,12.2 83.1,4.8 86.0,10.6"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Orders
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>11%</span
+                  >
+                </dt>
+                <dd>
+                  668<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,9.9 4.9,14.3 7.8,23.2 10.7,21.7 13.6,32.0 16.5,26.1 19.4,17.3 22.3,18.7 25.2,9.9 28.1,17.3 31.0,27.6 33.9,24.6 36.8,27.6 39.7,20.2 42.6,9.9 45.4,12.8 48.3,15.8 51.2,18.7 54.1,30.5 57.0,21.7 59.9,14.3 62.8,14.3 65.7,4.0 68.6,15.8 71.5,23.2 74.4,20.2 77.3,26.1 80.2,11.4 83.1,6.9 86.0,14.3"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Average order
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>0%</span
+                  >
+                </dt>
+                <dd>
+                  $158<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,32.0 4.9,24.2 7.8,7.1 10.7,20.7 13.6,21.9 16.5,28.5 19.4,15.9 22.3,12.2 25.2,23.9 28.1,13.6 31.0,23.2 33.9,13.8 36.8,7.0 39.7,18.7 42.6,9.0 45.4,29.1 48.3,18.3 51.2,28.6 54.1,14.3 57.0,10.8 59.9,28.8 62.8,14.7 65.7,27.4 68.6,23.3 71.5,14.3 74.4,22.5 77.3,9.9 80.2,31.4 83.1,16.1 86.0,4.0"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Became late
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" /></svg
+                    ><span class="visually-hidden">down </span>23%</span
+                  >
+                </dt>
+                <dd>
+                  10<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,32.0 4.9,32.0 7.8,32.0 10.7,4.0 13.6,32.0 16.5,32.0 19.4,32.0 22.3,32.0 25.2,32.0 28.1,4.0 31.0,32.0 33.9,32.0 36.8,32.0 39.7,32.0 42.6,32.0 45.4,4.0 48.3,32.0 51.2,32.0 54.1,32.0 57.0,32.0 59.9,32.0 62.8,4.0 65.7,32.0 68.6,32.0 71.5,32.0 74.4,32.0 77.3,32.0 80.2,4.0 83.1,32.0 86.0,32.0"
+                      stroke="var(--chart-3)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+          </dl>
+          <dl class="row g-3 g-xl-4 mb-3 mb-xl-4" data-period="year" hidden>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Sales
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>15%</span
+                  >
+                </dt>
+                <dd>
+                  $1,202,573<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,9.3 9.6,12.4 17.3,20.0 24.9,19.8 32.5,32.0 40.2,25.3 47.8,12.3 55.5,13.0 63.1,4.0 70.7,10.6 78.4,24.2 86.0,18.9"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Orders
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>15%</span
+                  >
+                </dt>
+                <dd>
+                  7,649<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,7.5 9.6,12.7 17.3,21.4 24.9,19.0 32.5,32.0 40.2,23.8 47.8,12.8 55.5,15.3 63.1,4.0 70.7,12.3 78.4,22.9 86.0,19.3"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Average order
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="m5 12 7-7 7 7" />
+                      <path d="M12 19V5" /></svg
+                    ><span class="visually-hidden">up </span>0%</span
+                  >
+                </dt>
+                <dd>
+                  $157<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,32.0 9.6,18.7 17.3,5.8 24.9,24.4 32.5,11.0 40.2,30.2 47.8,16.9 55.5,4.0 63.1,22.4 70.7,9.3 78.4,28.3 86.0,14.9"
+                      stroke="var(--chart-1)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+            <div class="col-6 col-xl-3">
+              <div class="card card-body figure-card">
+                <dt>
+                  Became late
+                  <span class="text-success-emphasis"
+                    ><svg class="icon" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M12 5v14" />
+                      <path d="m19 12-7 7-7-7" /></svg
+                    ><span class="visually-hidden">down </span>13%</span
+                  >
+                </dt>
+                <dd>
+                  96<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true">
+                    <polyline
+                      points="2.0,32.0 9.6,8.7 17.3,18.0 24.9,27.3 32.5,4.0 40.2,13.3 47.8,22.7 55.5,32.0 63.1,8.7 70.7,18.0 78.4,27.3 86.0,4.0"
+                      stroke="var(--chart-3)"
+                    />
+                  </svg>
+                </dd>
+              </div>
+            </div>
+          </dl>
+
+          <div class="row g-3 g-xl-4">
+            <div class="col-lg-8">
+              <section class="card card-body h-100">
+                <div data-period="week">
+                  <h2 class="card-title">$23,480 sold in the last 7 days</h2>
+                  <p class="card-note">11% more than the period before</p>
+                  <figure class="area-chart mb-0" data-chart>
+                    <div class="d-flex gap-3" aria-hidden="true">
+                      <div class="area-chart-scale">
+                        <span style="bottom: 0%">$0</span><span style="bottom: 33.33%">$2k</span
+                        ><span style="bottom: 66.67%">$4k</span><span style="bottom: 100%">$6k</span>
+                      </div>
+                      <div class="flex-grow-1 pe-3">
+                        <div class="area-chart-plot" data-plot>
+                          <div class="area-chart-line" style="bottom: 0%"></div>
+                          <div class="area-chart-line" style="bottom: 33.33%"></div>
+                          <div class="area-chart-line" style="bottom: 66.67%"></div>
+                          <div class="area-chart-line" style="bottom: 100%"></div>
+                          <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                            <path
+                              d="M0,48C6.95,48 9.72,75.33 16.67,75.33C23.61,75.33 26.39,84 33.33,84C40.28,84 43.05,29.83 50,29.83C56.95,29.83 59.72,35.17 66.67,35.17C73.61,35.17 76.39,22 83.33,22C90.28,22 93.05,14.33 100,14.33L100,100L0,100Z"
+                              fill="var(--chart-1)"
+                              opacity="0.13"
+                            />
+                            <path
+                              d="M0,52.67C6.95,52.67 9.72,71.33 16.67,71.33C23.61,71.33 26.39,85.17 33.33,85.17C40.28,85.17 43.05,39.17 50,39.17C56.95,39.17 59.72,33 66.67,33C73.61,33 76.39,38.17 83.33,38.17C90.28,38.17 93.05,27.83 100,27.83"
+                              stroke="var(--past)"
+                              stroke-width="2"
+                              stroke-dasharray="5 5"
+                              vector-effect="non-scaling-stroke"
+                            />
+                            <path
+                              d="M0,48C6.95,48 9.72,75.33 16.67,75.33C23.61,75.33 26.39,84 33.33,84C40.28,84 43.05,29.83 50,29.83C56.95,29.83 59.72,35.17 66.67,35.17C73.61,35.17 76.39,22 83.33,22C90.28,22 93.05,14.33 100,14.33"
+                              stroke="var(--chart-1)"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              vector-effect="non-scaling-stroke"
+                            />
+                          </svg>
+                          <div class="area-chart-mark" data-mark hidden>
+                            <span></span>
+                            <p></p>
+                          </div>
+                        </div>
+                        <div class="area-chart-ticks">
+                          <span style="left: 0%">Fri</span><span style="left: 16.67%">Sat</span
+                          ><span style="left: 33.33%">Sun</span><span style="left: 50%">Mon</span
+                          ><span style="left: 66.67%">Tue</span><span style="left: 83.33%">Wed</span
+                          ><span style="left: 100%">Thu</span>
+                        </div>
+                      </div>
+                    </div>
+                    <figcaption class="d-flex flex-wrap column-gap-4 mt-3 small text-body-secondary">
+                      <span><i class="key" style="background-color: var(--chart-1)"></i>This period</span>
+                      <span><i class="key" style="background-color: var(--past)"></i>The period before</span>
+                    </figcaption>
+                    <table class="visually-hidden">
+                      <caption>
+                        Sales
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">When</th>
+                          <th scope="col">This period</th>
+                          <th scope="col">Before</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-x="0" data-y="48">
+                          <th scope="row">Fri</th>
+                          <td>$3,120</td>
+                          <td>$2,840</td>
+                        </tr>
+                        <tr data-x="16.67" data-y="75.33">
+                          <th scope="row">Sat</th>
+                          <td>$1,480</td>
+                          <td>$1,720</td>
+                        </tr>
+                        <tr data-x="33.33" data-y="84">
+                          <th scope="row">Sun</th>
+                          <td>$960</td>
+                          <td>$890</td>
+                        </tr>
+                        <tr data-x="50" data-y="29.83">
+                          <th scope="row">Mon</th>
+                          <td>$4,210</td>
+                          <td>$3,650</td>
+                        </tr>
+                        <tr data-x="66.67" data-y="35.17">
+                          <th scope="row">Tue</th>
+                          <td>$3,890</td>
+                          <td>$4,020</td>
+                        </tr>
+                        <tr data-x="83.33" data-y="22">
+                          <th scope="row">Wed</th>
+                          <td>$4,680</td>
+                          <td>$3,710</td>
+                        </tr>
+                        <tr data-x="100" data-y="14.33">
+                          <th scope="row">Thu</th>
+                          <td>$5,140</td>
+                          <td>$4,330</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </figure>
+                </div>
+                <div data-period="month" hidden>
+                  <h2 class="card-title">$105,839 sold in the last 30 days</h2>
+                  <p class="card-note">12% more than the period before</p>
+                  <figure class="area-chart mb-0" data-chart>
+                    <div class="d-flex gap-3" aria-hidden="true">
+                      <div class="area-chart-scale">
+                        <span style="bottom: 0%">$0</span><span style="bottom: 33.33%">$2k</span
+                        ><span style="bottom: 66.67%">$4k</span><span style="bottom: 100%">$6k</span>
+                      </div>
+                      <div class="flex-grow-1 pe-3">
+                        <div class="area-chart-plot" data-plot>
+                          <div class="area-chart-line" style="bottom: 0%"></div>
+                          <div class="area-chart-line" style="bottom: 33.33%"></div>
+                          <div class="area-chart-line" style="bottom: 66.67%"></div>
+                          <div class="area-chart-line" style="bottom: 100%"></div>
+                          <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                            <path
+                              d="M0,30.07C1.44,30.07 2.01,35.35 3.45,35.35C4.89,35.35 5.46,47.2 6.9,47.2C8.33,47.2 8.91,47.48 10.34,47.48C11.78,47.48 12.35,66.05 13.79,66.05C15.23,66.05 15.8,56.87 17.24,56.87C18.68,56.87 19.25,38.37 20.69,38.37C22.13,38.37 22.7,40.13 24.14,40.13C25.58,40.13 26.15,27.5 27.59,27.5C29.02,27.5 29.6,37.77 31.03,37.77C32.47,37.77 33.04,58.45 34.48,58.45C35.92,58.45 36.49,51.35 37.93,51.35C39.37,51.35 39.94,55.52 41.38,55.52C42.82,55.52 43.39,44.38 44.83,44.38C46.27,44.38 46.84,22.8 48.28,22.8C49.71,22.8 50.29,34.2 51.72,34.2C53.16,34.2 53.73,36.33 55.17,36.33C56.61,36.33 57.18,44.2 58.62,44.2C60.06,44.2 60.63,62.23 62.07,62.23C63.51,62.23 64.08,45.25 65.52,45.25C66.96,45.25 67.53,36.67 68.97,36.67C70.4,36.67 70.98,32.68 72.41,32.68C73.85,32.68 74.42,18.4 75.86,18.4C77.3,18.4 77.87,37.7 79.31,37.7C80.75,37.7 81.32,48.75 82.76,48.75C84.2,48.75 84.77,45.3 86.21,45.3C87.65,45.3 88.22,53.3 89.66,53.3C91.09,53.3 91.67,32.38 93.1,32.38C94.54,32.38 95.11,19.68 96.55,19.68C97.99,19.68 98.56,29.65 100,29.65L100,100L0,100Z"
+                              fill="var(--chart-1)"
+                              opacity="0.13"
+                            />
+                            <path
+                              d="M0,35.73C1.44,35.73 2.01,55.97 3.45,55.97C4.89,55.97 5.46,58.67 6.9,58.67C8.33,58.67 8.91,62.1 10.34,62.1C11.78,62.1 12.35,66.55 13.79,66.55C15.23,66.55 15.8,43.53 17.24,43.53C18.68,43.53 19.25,40.07 20.69,40.07C22.13,40.07 22.7,43.48 24.14,43.48C25.58,43.48 26.15,40.98 27.59,40.98C29.02,40.98 29.6,62.38 31.03,62.38C32.47,62.38 33.04,63.5 34.48,63.5C35.92,63.5 36.49,51.9 37.93,51.9C39.37,51.9 39.94,52.15 41.38,52.15C42.82,52.15 43.39,33.63 44.83,33.63C46.27,33.63 46.84,34.15 48.28,34.15C49.71,34.15 50.29,51.07 51.72,51.07C53.16,51.07 53.73,49.8 55.17,49.8C56.61,49.8 57.18,61.6 58.62,61.6C60.06,61.6 60.63,57.98 62.07,57.98C63.51,57.98 64.08,36.47 65.52,36.47C66.96,36.47 67.53,38.87 68.97,38.87C70.4,38.87 70.98,33.58 72.41,33.58C73.85,33.58 74.42,37.8 75.86,37.8C77.3,37.8 77.87,59.55 79.31,59.55C80.75,59.55 81.32,53.27 82.76,53.27C84.2,53.27 84.77,50.28 86.21,50.28C87.65,50.28 88.22,45.57 89.66,45.57C91.09,45.57 91.67,24.85 93.1,24.85C94.54,24.85 95.11,33.9 96.55,33.9C97.99,33.9 98.56,42.63 100,42.63"
+                              stroke="var(--past)"
+                              stroke-width="2"
+                              stroke-dasharray="5 5"
+                              vector-effect="non-scaling-stroke"
+                            />
+                            <path
+                              d="M0,30.07C1.44,30.07 2.01,35.35 3.45,35.35C4.89,35.35 5.46,47.2 6.9,47.2C8.33,47.2 8.91,47.48 10.34,47.48C11.78,47.48 12.35,66.05 13.79,66.05C15.23,66.05 15.8,56.87 17.24,56.87C18.68,56.87 19.25,38.37 20.69,38.37C22.13,38.37 22.7,40.13 24.14,40.13C25.58,40.13 26.15,27.5 27.59,27.5C29.02,27.5 29.6,37.77 31.03,37.77C32.47,37.77 33.04,58.45 34.48,58.45C35.92,58.45 36.49,51.35 37.93,51.35C39.37,51.35 39.94,55.52 41.38,55.52C42.82,55.52 43.39,44.38 44.83,44.38C46.27,44.38 46.84,22.8 48.28,22.8C49.71,22.8 50.29,34.2 51.72,34.2C53.16,34.2 53.73,36.33 55.17,36.33C56.61,36.33 57.18,44.2 58.62,44.2C60.06,44.2 60.63,62.23 62.07,62.23C63.51,62.23 64.08,45.25 65.52,45.25C66.96,45.25 67.53,36.67 68.97,36.67C70.4,36.67 70.98,32.68 72.41,32.68C73.85,32.68 74.42,18.4 75.86,18.4C77.3,18.4 77.87,37.7 79.31,37.7C80.75,37.7 81.32,48.75 82.76,48.75C84.2,48.75 84.77,45.3 86.21,45.3C87.65,45.3 88.22,53.3 89.66,53.3C91.09,53.3 91.67,32.38 93.1,32.38C94.54,32.38 95.11,19.68 96.55,19.68C97.99,19.68 98.56,29.65 100,29.65"
+                              stroke="var(--chart-1)"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              vector-effect="non-scaling-stroke"
+                            />
+                          </svg>
+                          <div class="area-chart-mark" data-mark hidden>
+                            <span></span>
+                            <p></p>
+                          </div>
+                        </div>
+                        <div class="area-chart-ticks">
+                          <span style="left: 0%">Feb 12</span><span style="left: 17.24%">Feb 17</span
+                          ><span style="left: 34.48%">Feb 22</span><span style="left: 51.72%">Feb 27</span
+                          ><span style="left: 68.97%">Mar 4</span><span style="left: 86.21%">Mar 9</span>
+                        </div>
+                      </div>
+                    </div>
+                    <figcaption class="d-flex flex-wrap column-gap-4 mt-3 small text-body-secondary">
+                      <span><i class="key" style="background-color: var(--chart-1)"></i>This period</span>
+                      <span><i class="key" style="background-color: var(--past)"></i>The period before</span>
+                    </figcaption>
+                    <table class="visually-hidden">
+                      <caption>
+                        Sales
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">When</th>
+                          <th scope="col">This period</th>
+                          <th scope="col">Before</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-x="0" data-y="30.07">
+                          <th scope="row">Feb 12</th>
+                          <td>$4,196</td>
+                          <td>$3,856</td>
+                        </tr>
+                        <tr data-x="3.45" data-y="35.35">
+                          <th scope="row">Feb 13</th>
+                          <td>$3,879</td>
+                          <td>$2,642</td>
+                        </tr>
+                        <tr data-x="6.9" data-y="47.2">
+                          <th scope="row">Feb 14</th>
+                          <td>$3,168</td>
+                          <td>$2,480</td>
+                        </tr>
+                        <tr data-x="10.34" data-y="47.48">
+                          <th scope="row">Feb 15</th>
+                          <td>$3,151</td>
+                          <td>$2,274</td>
+                        </tr>
+                        <tr data-x="13.79" data-y="66.05">
+                          <th scope="row">Feb 16</th>
+                          <td>$2,037</td>
+                          <td>$2,007</td>
+                        </tr>
+                        <tr data-x="17.24" data-y="56.87">
+                          <th scope="row">Feb 17</th>
+                          <td>$2,588</td>
+                          <td>$3,388</td>
+                        </tr>
+                        <tr data-x="20.69" data-y="38.37">
+                          <th scope="row">Feb 18</th>
+                          <td>$3,698</td>
+                          <td>$3,596</td>
+                        </tr>
+                        <tr data-x="24.14" data-y="40.13">
+                          <th scope="row">Feb 19</th>
+                          <td>$3,592</td>
+                          <td>$3,391</td>
+                        </tr>
+                        <tr data-x="27.59" data-y="27.5">
+                          <th scope="row">Feb 20</th>
+                          <td>$4,350</td>
+                          <td>$3,541</td>
+                        </tr>
+                        <tr data-x="31.03" data-y="37.77">
+                          <th scope="row">Feb 21</th>
+                          <td>$3,734</td>
+                          <td>$2,257</td>
+                        </tr>
+                        <tr data-x="34.48" data-y="58.45">
+                          <th scope="row">Feb 22</th>
+                          <td>$2,493</td>
+                          <td>$2,190</td>
+                        </tr>
+                        <tr data-x="37.93" data-y="51.35">
+                          <th scope="row">Feb 23</th>
+                          <td>$2,919</td>
+                          <td>$2,886</td>
+                        </tr>
+                        <tr data-x="41.38" data-y="55.52">
+                          <th scope="row">Feb 24</th>
+                          <td>$2,669</td>
+                          <td>$2,871</td>
+                        </tr>
+                        <tr data-x="44.83" data-y="44.38">
+                          <th scope="row">Feb 25</th>
+                          <td>$3,337</td>
+                          <td>$3,982</td>
+                        </tr>
+                        <tr data-x="48.28" data-y="22.8">
+                          <th scope="row">Feb 26</th>
+                          <td>$4,632</td>
+                          <td>$3,951</td>
+                        </tr>
+                        <tr data-x="51.72" data-y="34.2">
+                          <th scope="row">Feb 27</th>
+                          <td>$3,948</td>
+                          <td>$2,936</td>
+                        </tr>
+                        <tr data-x="55.17" data-y="36.33">
+                          <th scope="row">Feb 28</th>
+                          <td>$3,820</td>
+                          <td>$3,012</td>
+                        </tr>
+                        <tr data-x="58.62" data-y="44.2">
+                          <th scope="row">Mar 1</th>
+                          <td>$3,348</td>
+                          <td>$2,304</td>
+                        </tr>
+                        <tr data-x="62.07" data-y="62.23">
+                          <th scope="row">Mar 2</th>
+                          <td>$2,266</td>
+                          <td>$2,521</td>
+                        </tr>
+                        <tr data-x="65.52" data-y="45.25">
+                          <th scope="row">Mar 3</th>
+                          <td>$3,285</td>
+                          <td>$3,812</td>
+                        </tr>
+                        <tr data-x="68.97" data-y="36.67">
+                          <th scope="row">Mar 4</th>
+                          <td>$3,800</td>
+                          <td>$3,668</td>
+                        </tr>
+                        <tr data-x="72.41" data-y="32.68">
+                          <th scope="row">Mar 5</th>
+                          <td>$4,039</td>
+                          <td>$3,985</td>
+                        </tr>
+                        <tr data-x="75.86" data-y="18.4">
+                          <th scope="row">Mar 6</th>
+                          <td>$4,896</td>
+                          <td>$3,732</td>
+                        </tr>
+                        <tr data-x="79.31" data-y="37.7">
+                          <th scope="row">Mar 7</th>
+                          <td>$3,738</td>
+                          <td>$2,427</td>
+                        </tr>
+                        <tr data-x="82.76" data-y="48.75">
+                          <th scope="row">Mar 8</th>
+                          <td>$3,075</td>
+                          <td>$2,804</td>
+                        </tr>
+                        <tr data-x="86.21" data-y="45.3">
+                          <th scope="row">Mar 9</th>
+                          <td>$3,282</td>
+                          <td>$2,983</td>
+                        </tr>
+                        <tr data-x="89.66" data-y="53.3">
+                          <th scope="row">Mar 10</th>
+                          <td>$2,802</td>
+                          <td>$3,266</td>
+                        </tr>
+                        <tr data-x="93.1" data-y="32.38">
+                          <th scope="row">Mar 11</th>
+                          <td>$4,057</td>
+                          <td>$4,509</td>
+                        </tr>
+                        <tr data-x="96.55" data-y="19.68">
+                          <th scope="row">Mar 12</th>
+                          <td>$4,819</td>
+                          <td>$3,966</td>
+                        </tr>
+                        <tr data-x="100" data-y="29.65">
+                          <th scope="row">Mar 13</th>
+                          <td>$4,221</td>
+                          <td>$3,442</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </figure>
+                </div>
+                <div data-period="year" hidden>
+                  <h2 class="card-title">$1,202,573 sold in the last 12 months</h2>
+                  <p class="card-note">15% more than the period before</p>
+                  <figure class="area-chart mb-0" data-chart>
+                    <div class="d-flex gap-3" aria-hidden="true">
+                      <div class="area-chart-scale">
+                        <span style="bottom: 0%">$0</span><span style="bottom: 33.33%">$50k</span
+                        ><span style="bottom: 66.67%">$100k</span><span style="bottom: 100%">$150k</span>
+                      </div>
+                      <div class="flex-grow-1 pe-3">
+                        <div class="area-chart-plot" data-plot>
+                          <div class="area-chart-line" style="bottom: 0%"></div>
+                          <div class="area-chart-line" style="bottom: 33.33%"></div>
+                          <div class="area-chart-line" style="bottom: 66.67%"></div>
+                          <div class="area-chart-line" style="bottom: 100%"></div>
+                          <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+                            <path
+                              d="M0,20.6C3.79,20.6 5.3,25.86 9.09,25.86C12.88,25.86 14.39,38.57 18.18,38.57C21.97,38.57 23.48,38.17 27.27,38.17C31.06,38.17 32.57,58.52 36.36,58.52C40.15,58.52 41.66,47.36 45.45,47.36C49.24,47.36 50.76,25.61 54.55,25.61C58.34,25.61 59.85,26.89 63.64,26.89C67.43,26.89 68.94,11.81 72.73,11.81C76.52,11.81 78.03,22.73 81.82,22.73C85.61,22.73 87.12,45.49 90.91,45.49C94.7,45.49 96.21,36.69 100,36.69L100,100L0,100Z"
+                              fill="var(--chart-1)"
+                              opacity="0.13"
+                            />
+                            <path
+                              d="M0,27.04C3.79,27.04 5.3,49.34 9.09,49.34C12.88,49.34 14.39,51.74 18.18,51.74C21.97,51.74 23.48,54.98 27.27,54.98C31.06,54.98 32.57,59.37 36.36,59.37C40.15,59.37 41.66,32.58 45.45,32.58C49.24,32.58 50.76,27.99 54.55,27.99C58.34,27.99 59.85,31.2 63.64,31.2C67.43,31.2 68.94,27.71 72.73,27.71C76.52,27.71 78.03,51.35 81.82,51.35C85.61,51.35 87.12,51.96 90.91,51.96C94.7,51.96 96.21,38.12 100,38.12"
+                              stroke="var(--past)"
+                              stroke-width="2"
+                              stroke-dasharray="5 5"
+                              vector-effect="non-scaling-stroke"
+                            />
+                            <path
+                              d="M0,20.6C3.79,20.6 5.3,25.86 9.09,25.86C12.88,25.86 14.39,38.57 18.18,38.57C21.97,38.57 23.48,38.17 27.27,38.17C31.06,38.17 32.57,58.52 36.36,58.52C40.15,58.52 41.66,47.36 45.45,47.36C49.24,47.36 50.76,25.61 54.55,25.61C58.34,25.61 59.85,26.89 63.64,26.89C67.43,26.89 68.94,11.81 72.73,11.81C76.52,11.81 78.03,22.73 81.82,22.73C85.61,22.73 87.12,45.49 90.91,45.49C94.7,45.49 96.21,36.69 100,36.69"
+                              stroke="var(--chart-1)"
+                              stroke-width="3"
+                              stroke-linecap="round"
+                              vector-effect="non-scaling-stroke"
+                            />
+                          </svg>
+                          <div class="area-chart-mark" data-mark hidden>
+                            <span></span>
+                            <p></p>
+                          </div>
+                        </div>
+                        <div class="area-chart-ticks">
+                          <span style="left: 0%">Apr</span><span style="left: 18.18%">Jun</span
+                          ><span style="left: 36.36%">Aug</span><span style="left: 54.55%">Oct</span
+                          ><span style="left: 72.73%">Dec</span><span style="left: 90.91%">Feb</span>
+                        </div>
+                      </div>
+                    </div>
+                    <figcaption class="d-flex flex-wrap column-gap-4 mt-3 small text-body-secondary">
+                      <span><i class="key" style="background-color: var(--chart-1)"></i>This period</span>
+                      <span><i class="key" style="background-color: var(--past)"></i>The period before</span>
+                    </figcaption>
+                    <table class="visually-hidden">
+                      <caption>
+                        Sales
+                      </caption>
+                      <thead>
+                        <tr>
+                          <th scope="col">When</th>
+                          <th scope="col">This period</th>
+                          <th scope="col">Before</th>
+                        </tr>
+                      </thead>
+                      <tbody>
+                        <tr data-x="0" data-y="20.6">
+                          <th scope="row">Apr</th>
+                          <td>$119,101</td>
+                          <td>$109,447</td>
+                        </tr>
+                        <tr data-x="9.09" data-y="25.86">
+                          <th scope="row">May</th>
+                          <td>$111,207</td>
+                          <td>$75,997</td>
+                        </tr>
+                        <tr data-x="18.18" data-y="38.57">
+                          <th scope="row">Jun</th>
+                          <td>$92,144</td>
+                          <td>$72,386</td>
+                        </tr>
+                        <tr data-x="27.27" data-y="38.17">
+                          <th scope="row">Jul</th>
+                          <td>$92,752</td>
+                          <td>$67,531</td>
+                        </tr>
+                        <tr data-x="36.36" data-y="58.52">
+                          <th scope="row">Aug</th>
+                          <td>$62,226</td>
+                          <td>$60,944</td>
+                        </tr>
+                        <tr data-x="45.45" data-y="47.36">
+                          <th scope="row">Sep</th>
+                          <td>$78,965</td>
+                          <td>$101,133</td>
+                        </tr>
+                        <tr data-x="54.55" data-y="25.61">
+                          <th scope="row">Oct</th>
+                          <td>$111,583</td>
+                          <td>$108,011</td>
+                        </tr>
+                        <tr data-x="63.64" data-y="26.89">
+                          <th scope="row">Nov</th>
+                          <td>$109,664</td>
+                          <td>$103,202</td>
+                        </tr>
+                        <tr data-x="72.73" data-y="11.81">
+                          <th scope="row">Dec</th>
+                          <td>$132,290</td>
+                          <td>$108,429</td>
+                        </tr>
+                        <tr data-x="81.82" data-y="22.73">
+                          <th scope="row">Jan</th>
+                          <td>$115,899</td>
+                          <td>$72,971</td>
+                        </tr>
+                        <tr data-x="90.91" data-y="45.49">
+                          <th scope="row">Feb</th>
+                          <td>$81,772</td>
+                          <td>$72,057</td>
+                        </tr>
+                        <tr data-x="100" data-y="36.69">
+                          <th scope="row">Mar</th>
+                          <td>$94,970</td>
+                          <td>$92,816</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </figure>
+                </div>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="card card-body h-100">
+                <h2 class="card-title">Sales by category</h2>
+                <p class="card-note">Last 7 days</p>
+                <svg class="d-block mx-auto mb-4" width="160" height="160" viewBox="0 0 150 150" aria-hidden="true">
+                  <circle
+                    cx="75"
+                    cy="75"
+                    r="56"
+                    fill="none"
+                    stroke="var(--chart-1)"
+                    stroke-width="19"
+                    stroke-dasharray="131.17 351.86"
+                    stroke-dashoffset="0.00"
+                    transform="rotate(-90 75 75)"
+                  />
+                  <circle
+                    cx="75"
+                    cy="75"
+                    r="56"
+                    fill="none"
+                    stroke="var(--chart-2)"
+                    stroke-width="19"
+                    stroke-dasharray="78.57 351.86"
+                    stroke-dashoffset="-133.67"
+                    transform="rotate(-90 75 75)"
+                  />
+                  <circle
+                    cx="75"
+                    cy="75"
+                    r="56"
+                    fill="none"
+                    stroke="var(--chart-3)"
+                    stroke-width="19"
+                    stroke-dasharray="69.88 351.86"
+                    stroke-dashoffset="-214.74"
+                    transform="rotate(-90 75 75)"
+                  />
+                  <circle
+                    cx="75"
+                    cy="75"
+                    r="56"
+                    fill="none"
+                    stroke="var(--chart-4)"
+                    stroke-width="19"
+                    stroke-dasharray="41.56 351.86"
+                    stroke-dashoffset="-287.12"
+                    transform="rotate(-90 75 75)"
+                  />
+                  <circle
+                    cx="75"
+                    cy="75"
+                    r="56"
+                    fill="none"
+                    stroke="var(--chart-5)"
+                    stroke-width="19"
+                    stroke-dasharray="18.18 351.86"
+                    stroke-dashoffset="-331.18"
+                    transform="rotate(-90 75 75)"
+                  />
+                  <text x="75" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="var(--bs-body-color)">
+                    $23.5k
+                  </text>
+                  <text x="75" y="92" text-anchor="middle" font-size="13" fill="var(--bs-secondary-color)">total</text>
+                </svg>
+                <ul class="list-unstyled vstack gap-2 mb-0">
+                  <li class="d-flex align-items-center">
+                    <i class="key" style="background-color: var(--chart-1)"></i>Drivetrain<span
+                      class="ms-auto fw-semibold number"
+                      >$8,920</span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <i class="key" style="background-color: var(--chart-2)"></i>Brakes<span
+                      class="ms-auto fw-semibold number"
+                      >$5,410</span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <i class="key" style="background-color: var(--chart-3)"></i>Tyres and tubes<span
+                      class="ms-auto fw-semibold number"
+                      >$4,830</span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <i class="key" style="background-color: var(--chart-4)"></i>Wheels<span
+                      class="ms-auto fw-semibold number"
+                      >$2,940</span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center">
+                    <i class="key" style="background-color: var(--chart-5)"></i>Accessories<span
+                      class="ms-auto fw-semibold number"
+                      >$1,380</span
+                    >
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <div class="col-12">
+              <section class="card card-body">
+                <div class="d-flex justify-content-between">
+                  <h2 class="card-title">Latest orders</h2>
+                  <a class="more" href="orders.html">All orders</a>
+                </div>
+                <ul class="list-group list-group-flush">
+                  <li class="list-group-item list-group-item-action">
+                    <div class="row align-items-center gx-3 gy-1">
+                      <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+                        <span class="avatar" style="background-color: #5d5a8a" aria-hidden="true">RN</span>
+                        <span class="lh-sm fw-semibold"
+                          ><a class="stretched-link text-reset text-decoration-none" href="orders/W-2481.html"
+                            >Radhaus Nord</a
+                          ><small class="d-block fw-normal text-body-secondary">Hamburg</small></span
+                        >
+                      </div>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary number">W-2481</span>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary">Mar 12</span>
+                      <span class="col-sm-2 order-last order-sm-0"
+                        ><span class="badge bg-primary-subtle text-primary-emphasis">New</span></span
+                      >
+                      <span class="col-4 col-sm-2 text-end fw-semibold number">$84.50</span>
+                    </div>
+                  </li>
+                  <li class="list-group-item list-group-item-action">
+                    <div class="row align-items-center gx-3 gy-1">
+                      <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+                        <span class="avatar" style="background-color: #2d6b45" aria-hidden="true">KB</span>
+                        <span class="lh-sm fw-semibold"
+                          ><a class="stretched-link text-reset text-decoration-none" href="orders/W-2480.html"
+                            >Kadıköy Bisiklet</a
+                          ><small class="d-block fw-normal text-body-secondary">Istanbul</small></span
+                        >
+                      </div>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary number">W-2480</span>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary">Mar 12</span>
+                      <span class="col-sm-2 order-last order-sm-0"
+                        ><span class="badge bg-primary-subtle text-primary-emphasis">New</span></span
+                      >
+                      <span class="col-4 col-sm-2 text-end fw-semibold number">$817.50</span>
+                    </div>
+                  </li>
+                  <li class="list-group-item list-group-item-action">
+                    <div class="row align-items-center gx-3 gy-1">
+                      <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+                        <span class="avatar" style="background-color: #a8412d" aria-hidden="true">C</span>
+                        <span class="lh-sm fw-semibold"
+                          ><a class="stretched-link text-reset text-decoration-none" href="orders/W-2479.html"
+                            >Cykelverket</a
+                          ><small class="d-block fw-normal text-body-secondary">Malmö</small></span
+                        >
+                      </div>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary number">W-2479</span>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary">Mar 12</span>
+                      <span class="col-sm-2 order-last order-sm-0"
+                        ><span class="badge bg-primary-subtle text-primary-emphasis">New</span></span
+                      >
+                      <span class="col-4 col-sm-2 text-end fw-semibold number">$1,550.50</span>
+                    </div>
+                  </li>
+                  <li class="list-group-item list-group-item-action">
+                    <div class="row align-items-center gx-3 gy-1">
+                      <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+                        <span class="avatar" style="background-color: #9a5b13" aria-hidden="true">VM</span>
+                        <span class="lh-sm fw-semibold"
+                          ><a class="stretched-link text-reset text-decoration-none" href="orders/W-2478.html"
+                            >Vélo Marchand</a
+                          ><small class="d-block fw-normal text-body-secondary">Lyon</small></span
+                        >
+                      </div>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary number">W-2478</span>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary">Mar 11</span>
+                      <span class="col-sm-2 order-last order-sm-0"
+                        ><span class="badge bg-success-subtle text-success-emphasis">Shipped</span></span
+                      >
+                      <span class="col-4 col-sm-2 text-end fw-semibold number">$383.50</span>
+                    </div>
+                  </li>
+                  <li class="list-group-item list-group-item-action">
+                    <div class="row align-items-center gx-3 gy-1">
+                      <div class="col-8 col-sm-4 d-flex align-items-center gap-3">
+                        <span class="avatar" style="background-color: #5d5a8a" aria-hidden="true">HC</span>
+                        <span class="lh-sm fw-semibold"
+                          ><a class="stretched-link text-reset text-decoration-none" href="orders/W-2477.html"
+                            >Harbour Cycles</a
+                          ><small class="d-block fw-normal text-body-secondary">Cork</small></span
+                        >
+                      </div>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary number">W-2477</span>
+                      <span class="col-sm-2 d-none d-sm-block text-body-secondary">Mar 11</span>
+                      <span class="col-sm-2 order-last order-sm-0"
+                        ><span class="badge bg-danger-subtle text-danger-emphasis">Late</span></span
+                      >
+                      <span class="col-4 col-sm-2 text-end fw-semibold number">$1,116.50</span>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </div>
+
+            <div class="col-lg-4">
+              <section class="card card-body h-100">
+                <div class="d-flex justify-content-between mb-3">
+                  <h2 class="card-title">Running low</h2>
+                  <a class="more" href="products.html">All parts</a>
+                </div>
+                <ul class="list-unstyled vstack gap-3 mb-0">
+                  <li>
+                    <div class="d-flex justify-content-between gap-3 mb-2">
+                      <span>Chain, 11-speed</span><span class="fw-semibold text-nowrap number">6 of 80</span>
+                    </div>
+                    <div class="progress" aria-hidden="true">
+                      <div class="progress-bar" style="width: 7.5%; background-color: var(--chart-3)"></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="d-flex justify-content-between gap-3 mb-2">
+                      <span>Brake pads, resin</span><span class="fw-semibold text-nowrap number">14 of 120</span>
+                    </div>
+                    <div class="progress" aria-hidden="true">
+                      <div class="progress-bar" style="width: 11.7%; background-color: var(--chart-2)"></div>
+                    </div>
+                  </li>
+                  <li>
+                    <div class="d-flex justify-content-between gap-3 mb-2">
+                      <span>Inner tube, 700×28</span><span class="fw-semibold text-nowrap number">31 of 200</span>
+                    </div>
+                    <div class="progress" aria-hidden="true">
+                      <div class="progress-bar" style="width: 15.5%; background-color: var(--chart-2)"></div>
+                    </div>
+                  </li>
+                </ul>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="card card-body h-100">
+                <h2 class="card-title">Best customers</h2>
+                <p class="card-note">Last 12 months</p>
+                <ul class="list-unstyled vstack gap-3 mb-0">
+                  <li class="d-flex align-items-center justify-content-between">
+                    <span class="d-flex align-items-center gap-3 lh-sm fw-semibold">
+                      <span class="avatar" style="background-color: #a8412d" aria-hidden="true">C</span>
+                      <span
+                        >Cykelverket<small class="d-block fw-normal text-body-secondary">214 orders</small></span
+                      > </span
+                    ><span class="fw-semibold number">$38,610</span>
+                  </li>
+                  <li class="d-flex align-items-center justify-content-between">
+                    <span class="d-flex align-items-center gap-3 lh-sm fw-semibold">
+                      <span class="avatar" style="background-color: #5d5a8a" aria-hidden="true">RN</span>
+                      <span
+                        >Radhaus Nord<small class="d-block fw-normal text-body-secondary">187 orders</small></span
+                      > </span
+                    ><span class="fw-semibold number">$31,450</span>
+                  </li>
+                  <li class="d-flex align-items-center justify-content-between">
+                    <span class="d-flex align-items-center gap-3 lh-sm fw-semibold">
+                      <span class="avatar" style="background-color: #2d6b45" aria-hidden="true">KB</span>
+                      <span
+                        >Kadıköy Bisiklet<small class="d-block fw-normal text-body-secondary">158 orders</small></span
+                      > </span
+                    ><span class="fw-semibold number">$27,140</span>
+                  </li>
+                  <li class="d-flex align-items-center justify-content-between">
+                    <span class="d-flex align-items-center gap-3 lh-sm fw-semibold">
+                      <span class="avatar" style="background-color: #2d6b45" aria-hidden="true">BR</span>
+                      <span
+                        >Bici Roma Est<small class="d-block fw-normal text-body-secondary">133 orders</small></span
+                      > </span
+                    ><span class="fw-semibold number">$22,870</span>
+                  </li>
+                </ul>
+              </section>
+            </div>
+            <div class="col-lg-4">
+              <section class="card card-body h-100">
+                <h2 class="card-title mb-3">Activity</h2>
+                <ul class="list-unstyled vstack gap-3 mb-0">
+                  <li class="d-flex align-items-center gap-3">
+                    <span class="icon-box bg-success-subtle text-success-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11a1 1 0 0 0 1 1h2" />
+                        <path d="M15 18H9" />
+                        <path d="M19 18h2a1 1 0 0 0 1-1v-3.65a1 1 0 0 0-.22-.624l-3.48-4.35A1 1 0 0 0 17.52 8H14" />
+                        <circle cx="17" cy="18" r="2" />
+                        <circle cx="7" cy="18" r="2" /></svg></span
+                    ><span class="lh-sm"
+                      >W-2478 left the warehouse<small class="d-block text-body-secondary">8 minutes ago</small></span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <span class="icon-box bg-danger-subtle text-danger-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3" />
+                        <path d="M12 9v4" />
+                        <path d="M12 17h.01" /></svg></span
+                    ><span class="lh-sm"
+                      >W-2477 passed its delivery date<small class="d-block text-body-secondary"
+                        >40 minutes ago</small
+                      ></span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <span class="icon-box bg-warning-subtle text-warning-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <path
+                          d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+                        />
+                        <path d="M12 22V12" />
+                        <polyline points="3.29 7 12 12 20.71 7" />
+                        <path d="m7.5 4.27 9 5.15" /></svg></span
+                    ><span class="lh-sm"
+                      >200 brake cables arrived<small class="d-block text-body-secondary">1 hour ago</small></span
+                    >
+                  </li>
+                  <li class="d-flex align-items-center gap-3">
+                    <span class="icon-box bg-primary-subtle text-primary-emphasis"
+                      ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="12" cy="8" r="5" />
+                        <path d="M20 21a8 8 0 0 0-16 0" /></svg></span
+                    ><span class="lh-sm"
+                      >Pedal Post changed its address<small class="d-block text-body-secondary">Yesterday</small></span
+                    >
+                  </li>
+                </ul>
+              </section>
+            </div>
+          </div>
+        </main>
+      </div>
+    </div>
+
+    <div class="modal search" id="search" tabindex="-1" aria-label="Search" aria-hidden="true">
+      <div class="modal-dialog">
+        <div class="modal-content">
+          <input
+            class="search-input"
+            type="text"
+            role="combobox"
+            autocomplete="off"
+            aria-label="Order, part, customer or page"
+            aria-expanded="true"
+            aria-controls="found"
+            placeholder="Order, part, customer or page"
+          />
+          <ul class="search-results" id="found" role="listbox" aria-label="Results"></ul>
+          <p class="px-4 pb-4 mb-0 text-body-secondary" data-nothing hidden>
+            Nothing found. Try an order number or a city.
+          </p>
+          <template data-icon="Order"
+            ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="m2.05 2.05 1.099-.028a1 1 0 0 1 1.008.815l2.69 14.347A1 1 0 0 0 7.83 18H18" />
+              <path d="M4.563 5h16.435a1 1 0 0 1 .981 1.204l-1.026 6.226A2 2 0 0 1 18.962 14H6.25" />
+              <circle cx="18" cy="20" r="2" />
+              <circle cx="8" cy="20" r="2" /></svg
+          ></template>
+          <template data-icon="Part"
+            ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"
+              />
+              <path d="M12 22V12" />
+              <polyline points="3.29 7 12 12 20.71 7" />
+              <path d="m7.5 4.27 9 5.15" /></svg
+          ></template>
+          <template data-icon="Customer"
+            ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+              <path d="M16 3.128a4 4 0 0 1 0 7.744" />
+              <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+              <circle cx="9" cy="7" r="4" /></svg
+          ></template>
+          <template data-icon="Page"
+            ><svg class="icon" width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"
+              />
+              <path d="M14 2v5a1 1 0 0 0 1 1h5" />
+              <path d="M10 9H8" />
+              <path d="M16 13H8" />
+              <path d="M16 17H8" /></svg
+          ></template>
+        </div>
+      </div>
+    </div>
+    <script src="assets/js/bootstrap.bundle.min.js"></script>
+    <script src="assets/js/search-list.js"></script>
+    <script src="assets/js/app.js"></script>
+  </body>
+</html>

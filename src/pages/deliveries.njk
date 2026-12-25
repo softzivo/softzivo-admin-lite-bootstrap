@@ -1,0 +1,40 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Deliveries{% endblock %}
+
+{% block main %}
+{{ ui.pageTitle("Deliveries", "March 2026") }}
+<div class="row g-3 g-xl-4">
+  <div class="col-xl-9">
+    <section class="card overflow-hidden" aria-label="Calendar">
+      <div class="calendar-days" aria-hidden="true">{% for day in ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"] %}<span>{{ day }}</span>{% endfor %}</div>
+      <ol class="calendar">
+        {% for day in calendar %}
+        {% if day %}
+        <li>
+          <span class="calendar-date{{ ' today' if day == today }}">{{ day }}</span>
+          {% for van in deliveries %}
+          {% if van.day == day %}<span class="calendar-van{{ ' past' if day < today }}" title="{{ van.route }}, {{ van.stops }} stops">{{ van.route }}</span>{% endif %}
+          {% endfor %}
+        </li>
+        {% else %}<li class="calendar-empty" aria-hidden="true"></li>{% endif %}
+        {% endfor %}
+      </ol>
+    </section>
+  </div>
+  <div class="col-xl-3">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Next vans</h2>
+      <ul class="list-unstyled vstack gap-4 mb-0 flex-grow-0">
+        {% for van in nextVans(deliveries) %}
+        <li class="d-flex align-items-center gap-3">
+          {{ ui.iconBox("truck") }}
+          <span class="lh-sm fw-semibold">{{ van.route }}<small class="d-block fw-normal text-body-secondary">{{ "Today" if van.day == today else "Mar " + van.day }}, {{ van.stops }} {{ "stop" if van.stops == 1 else "stops" }}</small></span>
+        </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</div>
+{% endblock %}

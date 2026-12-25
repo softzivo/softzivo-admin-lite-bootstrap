@@ -1,0 +1,38 @@
+{# One page for every invoice in src/data.mjs. #}
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Invoice {{ invoice.id }}{% endblock %}
+
+{% block main %}
+{% set order = invoice.order %}
+{% set customer = by(customers, "name", order.customer) %}
+<div class="invoice">
+  <div class="d-flex align-items-center justify-content-between mb-4 d-print-none">
+    {{ ui.status(invoice.status) }}
+    <button class="btn btn-light" type="button" data-print>{{ icon("printer") }}Print or save as PDF</button>
+  </div>
+  <article class="card overflow-hidden">
+    <header class="invoice-top">
+      <div><p class="mb-0">Freewheel</p><h1>Invoice {{ invoice.id }}</h1></div>
+      <p class="mb-0 fs-2 fw-bold text-white number">{{ formatMoney(order.total) }}</p>
+    </header>
+    <div class="p-4 p-sm-5">
+      <dl class="row g-4 mb-5">
+        <div class="col-sm-4"><dt>To</dt><dd class="fw-semibold">{{ customer.name }}</dd><dd>{{ customer.city }}, {{ customer.country }}</dd></div>
+        <div class="col-sm-4"><dt>Order</dt><dd class="fw-semibold">{{ order.id }}</dd><dd>{{ formatDate(order.placed) }}</dd></div>
+        <div class="col-sm-4"><dt>Pay before</dt><dd class="fw-semibold">{{ formatDate(invoice.due) }}</dd></div>
+      </dl>
+      <table class="table">
+        <thead><tr><th scope="col">Part</th><th scope="col" class="text-end">Amount</th></tr></thead>
+        <tbody>
+          {% for line in orderLines(order) %}
+          <tr><td>{{ line.product.name }}<small class="d-block text-body-secondary">{{ line.product.sku }}</small></td><td class="text-end number">{{ formatMoney(line.amount) }}</td></tr>
+          {% endfor %}
+        </tbody>
+        <tfoot><tr><th scope="row">Total</th><td class="text-end fw-bold number">{{ formatMoney(order.total) }}</td></tr></tfoot>
+      </table>
+    </div>
+  </article>
+</div>
+{% endblock %}

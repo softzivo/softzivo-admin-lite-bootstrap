@@ -1,0 +1,53 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Orders{% endblock %}
+
+{% block main %}
+{% call ui.pageTitle("Orders") %}<a class="btn btn-primary" href="orders/new.html">New order</a>{% endcall %}
+{# The page holds every row. assets/js/app.js filters, sorts and splits them into pages of data-page-size. #}
+<section class="card" data-table data-page-size="10">
+  <div class="d-flex flex-wrap gap-3 p-3">
+    <input class="form-control filter-input bg-body" type="search" aria-label="Search orders" placeholder="Order, customer or city" data-table-search>
+    <div class="filters" role="group" aria-label="Filter by status" data-table-filter="status">
+      {% for status in ["All", "New", "Packing", "Shipped", "Late"] %}
+      <button type="button" value="{{ '' if loop.first else status }}" aria-pressed="{{ loop.first }}">{{ status }}</button>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="table-responsive" tabindex="0" role="region" aria-label="Orders" data-table-rows>
+    <table class="table table-hover">
+      <thead>
+        <tr>
+          {% for column in [["id", "Order"], ["customer", "Customer"], ["placed", "Placed"], ["total", "Total"]] %}
+          <th scope="col"{{ ' class="text-end"' | safe if column[0] == "total" }}{{ ' aria-sort="descending"' | safe if loop.first }}><button class="sort" type="button" value="{{ column[0] }}">{{ column[1] }}</button></th>
+          {% endfor %}
+          <th scope="col">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for order in orders %}
+        <tr data-id="{{ order.id }}" data-customer="{{ order.customer }}" data-placed="{{ order.placed }}" data-total="{{ order.total }}" data-status="{{ order.status }}">
+          <th scope="row"><a class="number" href="orders/{{ order.id }}.html">{{ order.id }}</a></th>
+          <td>{{ ui.person(order.customer, order.city) }}</td>
+          <td class="text-nowrap">{{ formatDate(order.placed) }}</td>
+          <td class="text-end number pe-5">{{ formatMoney(order.total) }}</td>
+          <td>{{ ui.status(order.status) }}</td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  <div class="empty border-top" data-table-empty hidden>
+    <p class="fw-semibold">No orders match these filters</p>
+    <button class="btn btn-light" type="button" data-table-clear>Clear filters</button>
+  </div>
+  <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 border-top">
+    <p class="mb-0 text-body-secondary" aria-live="polite"><span data-table-count>{{ orders.length }}</span> orders</p>
+    <div class="d-flex gap-2">
+      <button class="btn btn-light" type="button" data-table-page="-1">Previous</button>
+      <button class="btn btn-light" type="button" data-table-page="1">Next</button>
+    </div>
+  </div>
+</section>
+{% endblock %}

@@ -1,0 +1,51 @@
+{# One page for every order in src/data.mjs. #}
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Order {{ order.id }}{% endblock %}
+
+{% block main %}
+{% set customer = by(customers, "name", order.customer) %}
+{% set invoice = by(invoices, "order", order) %}
+{% set done = 3 if order.status == "Shipped" else 1 %}
+{% call ui.pageTitle("Order " + order.id, "Placed on " + formatDate(order.placed) + ", " + order.items + " items") %}
+<div class="d-flex align-items-center gap-3">
+  {{ ui.status(order.status) }}
+  {% if invoice %}<a class="btn btn-light" href="{{ root }}invoices/{{ invoice.id }}.html">Open invoice</a>{% endif %}
+</div>
+{% endcall %}
+<div class="row g-3 g-xl-4">
+  <div class="col-lg-8">
+    <section class="card card-body h-100">
+      <h2 class="card-title">What to send</h2>
+      <ul class="list-group list-group-flush">
+        {% for line in orderLines(order) %}
+        <li class="list-group-item d-flex align-items-center gap-3">
+          <img class="part-small" src="{{ root }}assets/parts/{{ line.product.kind }}.svg" width="56" height="56" alt="">
+          <span class="lh-sm fw-semibold">{{ line.product.name }}<small class="d-block fw-normal text-body-secondary">{{ line.product.sku }}</small></span>
+          <span class="ms-auto number">{{ formatMoney(line.amount) }}</span>
+        </li>
+        {% endfor %}
+      </ul>
+      <p class="d-flex justify-content-between pt-3 mb-0 border-top fs-5 fw-bold">Total<span class="number">{{ formatMoney(order.total) }}</span></p>
+    </section>
+  </div>
+  <div class="col-lg-4 vstack gap-3 gap-xl-4">
+    <section class="card card-body flex-grow-0">
+      <h2 class="card-title mb-3">Progress</h2>
+      <ol class="steps">
+        {% for step in ["Received", "Packed", "Shipped"] %}
+        {% set reached = loop.index <= done %}
+        <li{{ ' class="done"' | safe if reached }}><i>{% if reached %}{{ icon("check", 16) }}{% endif %}</i>{{ step }}<span class="visually-hidden">{{ ", done" if reached else ", not yet" }}</span></li>
+        {% endfor %}
+      </ol>
+    </section>
+    <section class="card card-body flex-grow-0">
+      <h2 class="card-title mb-3">Customer</h2>
+      {{ ui.person(customer.name, customer.contact) }}
+      <p class="d-flex gap-3 mt-3 mb-2 text-body-secondary">{{ icon("map-pin") }}{{ customer.city }}, {{ customer.country }}</p>
+      <p class="d-flex gap-3 mb-0 text-body-secondary">{{ icon("mail") }}{{ customer.email }}</p>
+    </section>
+  </div>
+</div>
+{% endblock %}

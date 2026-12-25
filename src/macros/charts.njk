@@ -1,0 +1,82 @@
+{# Charts drawn as SVG while the pages are built. src/helpers.mjs calculates their shapes. #}
+
+{# Two periods on one scale. assets/js/app.js shows the values under the pointer and reads them from the table. #}
+{% macro area(caption, ticks, now, before) %}
+{% set chart = areaChart(ticks, now, before) %}
+<figure class="area-chart mb-0" data-chart>
+  <div class="d-flex gap-3" aria-hidden="true">
+    <div class="area-chart-scale">
+      {% for line in chart.lines %}<span style="bottom: {{ line.at }}%">{{ line.label }}</span>{% endfor %}
+    </div>
+    <div class="flex-grow-1 pe-3">
+      <div class="area-chart-plot" data-plot>
+        {% for line in chart.lines %}<div class="area-chart-line" style="bottom: {{ line.at }}%"></div>{% endfor %}
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none" fill="none">
+          <path d="{{ chart.now }}L100,100L0,100Z" fill="var(--chart-1)" opacity="0.13" />
+          <path d="{{ chart.before }}" stroke="var(--past)" stroke-width="2" stroke-dasharray="5 5" vector-effect="non-scaling-stroke" />
+          <path d="{{ chart.now }}" stroke="var(--chart-1)" stroke-width="3" stroke-linecap="round" vector-effect="non-scaling-stroke" />
+        </svg>
+        <div class="area-chart-mark" data-mark hidden><span></span><p></p></div>
+      </div>
+      <div class="area-chart-ticks">
+        {% for label in chart.labels %}<span style="left: {{ label.at }}%">{{ label.text }}</span>{% endfor %}
+      </div>
+    </div>
+  </div>
+  <figcaption class="d-flex flex-wrap column-gap-4 mt-3 small text-body-secondary">
+    <span><i class="key" style="background-color: var(--chart-1)"></i>This period</span>
+    <span><i class="key" style="background-color: var(--past)"></i>The period before</span>
+  </figcaption>
+  <table class="visually-hidden">
+    <caption>{{ caption }}</caption>
+    <thead><tr><th scope="col">When</th><th scope="col">This period</th><th scope="col">Before</th></tr></thead>
+    <tbody>
+      {% for tick in ticks %}
+      <tr data-x="{{ chart.points[loop.index0].x }}" data-y="{{ chart.points[loop.index0].y }}"><th scope="row">{{ tick }}</th><td>{{ formatWholeMoney(now[loop.index0]) }}</td><td>{{ formatWholeMoney(before[loop.index0]) }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</figure>
+{%- endmacro %}
+
+{# Shares of a whole. The list under the ring names every part. #}
+{% macro ringChart(parts, total) %}
+<svg class="d-block mx-auto mb-4" width="160" height="160" viewBox="0 0 150 150" aria-hidden="true">
+  {% for part in donut(parts) %}
+  <circle cx="75" cy="75" r="56" fill="none" stroke="var(--chart-{{ loop.index }})" stroke-width="19" stroke-dasharray="{{ part.dash }}" stroke-dashoffset="{{ part.offset }}" transform="rotate(-90 75 75)" />
+  {% endfor %}
+  <text x="75" y="75" text-anchor="middle" font-size="22" font-weight="700" fill="var(--bs-body-color)">{{ total }}</text>
+  <text x="75" y="92" text-anchor="middle" font-size="13" fill="var(--bs-secondary-color)">total</text>
+</svg>
+<ul class="list-unstyled vstack gap-2 mb-0">
+  {% for part in parts %}
+  <li class="d-flex align-items-center"><i class="key" style="background-color: var(--chart-{{ loop.index }})"></i>{{ part.name }}<span class="ms-auto fw-semibold number">{{ formatWholeMoney(part.value) }}</span></li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{# The direction of a number, without a scale. #}
+{% macro spark(values, color="chart-1") %}
+<svg class="spark" width="88" height="36" viewBox="0 0 88 36" aria-hidden="true"><polyline points="{{ sparkline(values) }}" stroke="var(--{{ color }})" /></svg>
+{%- endmacro %}
+
+{% macro columns(ticks, values) %}
+{% set max = largest(values) %}
+<ul class="columns">
+  {% for value in values %}
+  <li><span class="d-none d-sm-block number">{{ value }}</span><i aria-hidden="true" style="height: {{ (value / max * 78) | round(1) }}%"></i>{{ ticks[loop.index0] }}</li>
+  {% endfor %}
+</ul>
+{%- endmacro %}
+
+{# A ranking. The first row is the longest. #}
+{% macro bars(rows) %}
+<ul class="list-unstyled vstack gap-3 mb-0">
+  {% for row in rows %}
+  <li>
+    <div class="d-flex justify-content-between gap-3 mb-1"><span>{{ row.name }}</span><span class="fw-semibold number">{{ formatWholeMoney(row.value) }}</span></div>
+    <div class="progress progress-lg" aria-hidden="true"><div class="progress-bar" style="width: {{ (row.value / rows[0].value * 100) | round(1) }}%"></div></div>
+  </li>
+  {% endfor %}
+</ul>
+{%- endmacro %}

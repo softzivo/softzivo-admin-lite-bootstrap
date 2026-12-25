@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en" data-root="{{ root }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}{% endblock %} | Freewheel</title>
+    <meta name="description" content="Orders, stock and customers for a bicycle parts wholesaler.">
+    <link rel="icon" href="{{ root }}favicon.svg" type="image/svg+xml">
+    <link rel="stylesheet" href="{{ root }}assets/css/bootstrap.min.css">
+    <link rel="stylesheet" href="{{ root }}assets/css/theme.css">
+    {# In the head, so a dark page never flashes white. #}
+    <script src="{{ root }}assets/js/color-mode.js"></script>
+  </head>
+  <body>
+    {% block body %}{% endblock %}
+    <script src="{{ root }}assets/js/bootstrap.bundle.min.js"></script>
+    {% block scripts %}{% endblock %}
+    <script src="{{ root }}assets/js/app.js"></script>
+  </body>
+</html>

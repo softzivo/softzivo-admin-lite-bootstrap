@@ -1,0 +1,113 @@
+{% extends "layouts/panel.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Components{% endblock %}
+
+{% block main %}
+{{ ui.pageTitle("Components", "The parts every page is built from. Copy what you need.") }}
+<div class="row row-cols-1 row-cols-lg-2 g-3 g-xl-4">
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Buttons</h2>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-primary" type="button">Save changes</button>
+        <button class="btn btn-light" type="button">{{ icon("upload") }}Upload list</button>
+        <button class="btn btn-danger" type="button">{{ icon("trash-2") }}Delete order</button>
+        <button class="btn btn-primary" type="button" disabled>Not ready</button>
+      </div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Labels and people</h2>
+      <div class="d-flex flex-wrap align-items-center gap-2">
+        {{ ui.badge("New", "primary") }}{{ ui.badge("Paid", "success") }}{{ ui.badge("Low", "warning") }}{{ ui.badge("Late", "danger") }}{{ ui.badge("Draft") }}
+        <span class="avatar-group">{{ ui.avatar("Mina Aldous") }}{{ ui.avatar("Jana Petersen") }}{{ ui.avatar("Bram Visser") }}</span>
+      </div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Form fields</h2>
+      <div class="row g-4">
+        <div class="col-sm-6">{{ ui.field("demo-name", "Part name", value="Chain, 11-speed") }}</div>
+        <div class="col-sm-6">
+          <label for="demo-shelf" class="form-label">Shelf</label>
+          <select id="demo-shelf" class="form-select"><option>A, drivetrain</option><option>B, brakes</option></select>
+        </div>
+        <div class="col-sm-6">{{ ui.field("demo-price", "Price", hint="Without tax", attributes='inputmode="decimal"') }}</div>
+        <div class="col-sm-6">
+          <label for="demo-amount" class="form-label">Amount</label>
+          <input type="text" id="demo-amount" value="0" class="form-control is-invalid" aria-invalid="true" aria-describedby="demo-amount-error">
+          <div id="demo-amount-error" class="invalid-feedback">Enter a whole number, 1 or more.</div>
+        </div>
+      </div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Messages</h2>
+      <p class="alert alert-primary">{{ icon("info") }}The price list changes on Monday.</p>
+      <p class="alert alert-success">{{ icon("circle-check") }}The order was sent to the warehouse.</p>
+      <p class="alert alert-danger mb-0">{{ icon("triangle-alert") }}The label printer has no paper. Add paper and try again.</p>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Dialog and notice</h2>
+      <p class="text-body-secondary">A dialog asks before something is lost. A notice says that something worked.</p>
+      <div class="d-flex flex-wrap gap-2">
+        <button class="btn btn-light" type="button" data-bs-toggle="modal" data-bs-target="#delete-order">Open dialog</button>
+        <button class="btn btn-light" type="button" data-notice="Price list saved">Show notice</button>
+      </div>
+    </section>
+  </div>
+  <div class="col">
+    <section class="card card-body h-100">
+      <h2 class="card-title mb-3">Choices and progress</h2>
+      <div class="segments" role="group" aria-label="Size" data-switch="size">
+        <button type="button" value="s" aria-pressed="false">Small</button>
+        <button type="button" value="m" aria-pressed="true">Medium</button>
+        <button type="button" value="l" aria-pressed="false">Large</button>
+      </div>
+      <div class="vstack gap-3 mt-4">{{ ui.meter(72, 100) }}{{ ui.meter(38, 100, "chart-2") }}{{ ui.meter(9, 100, "chart-3") }}</div>
+    </section>
+  </div>
+  <div class="col-lg-12">
+    <section class="card card-body">
+      <h2 class="card-title mb-2">Tabs</h2>
+      {% set tabs = [
+        ["Details", "Fits 11-speed cassettes. 116 links, with a quick link in the box."],
+        ["Suppliers", "Two suppliers. The faster one delivers in three days."],
+        ["History", "The price last changed in January, from $22.90 to $24.50."]
+      ] %}
+      <div class="nav nav-underline" role="tablist" aria-label="Part details">
+        {% for tab in tabs %}
+        <button class="nav-link{{ ' active' if loop.first }}" id="tab-{{ loop.index }}" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#panel-{{ loop.index }}" aria-controls="panel-{{ loop.index }}" aria-selected="{{ loop.first }}"{{ "" if loop.first else ' tabindex="-1"' | safe }}>{{ tab[0] }}</button>
+        {% endfor %}
+      </div>
+      <div class="tab-content pt-3">
+        {% for tab in tabs %}
+        <div class="tab-pane{{ ' active' if loop.first }}" id="panel-{{ loop.index }}" role="tabpanel" aria-labelledby="tab-{{ loop.index }}">{{ tab[1] }}</div>
+        {% endfor %}
+      </div>
+    </section>
+  </div>
+</div>
+
+<div class="modal fade" id="delete-order" tabindex="-1" aria-labelledby="delete-order-title" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content p-4">
+      <h2 class="fs-4 fw-bold" id="delete-order-title">Delete order W-2481?</h2>
+      <p class="mb-4 text-body-secondary">The customer is not told. You can’t bring the order back.</p>
+      <div class="d-flex flex-wrap justify-content-end gap-2">
+        <button class="btn btn-light" type="button" data-bs-dismiss="modal">Keep it</button>
+        <button class="btn btn-danger" type="button" data-bs-dismiss="modal" data-notice="Order deleted">Delete order</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-4">
+  <div class="toast" id="notice" role="status" aria-live="polite" aria-atomic="true" data-bs-delay="3500">{{ icon("circle-check") }}<span></span></div>
+</div>
+{% endblock %}

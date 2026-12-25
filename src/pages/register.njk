@@ -1,0 +1,17 @@
+{% extends "layouts/account.njk" %}
+{% import "macros/ui.njk" as ui %}
+
+{% block title %}Create an account{% endblock %}
+{% block heading %}Create an account{% endblock %}
+{% block intro %}Nothing is sent or saved in this demo.{% endblock %}
+
+{% block form %}
+{# data-demo only opens the panel. Remove it and set `action` to your server's address before you go live. #}
+<form class="vstack gap-4" method="post" data-demo data-demo-to="index.html">
+  <div>{{ ui.field("name", "Name", attributes='autocomplete="name" required') }}</div>
+  <div>{{ ui.field("email", "Email", "email", attributes='autocomplete="email" required') }}</div>
+  <div>{{ ui.field("password", "Password", "password", hint="At least 8 characters", attributes='minlength="8" autocomplete="new-password" required') }}</div>
+  <button class="btn btn-primary" type="submit">Create account</button>
+</form>
+<p class="mt-4"><a class="more" href="login.html">I already have an account</a></p>
+{% endblock %}

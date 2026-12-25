@@ -1,0 +1,48 @@
+{# Small parts that more than one page uses. #}
+
+{% macro badge(text, tone="secondary") %}
+<span class="badge bg-{{ tone }}-subtle text-{{ tone }}-emphasis">{{ text }}</span>
+{%- endmacro %}
+
+{% macro status(value) %}{{ badge(value, statusTones[value]) }}{% endmacro %}
+
+{% macro avatar(name) %}
+<span class="avatar" style="background-color: {{ avatarColor(name) }}" aria-hidden="true">{{ initials(name) }}</span>
+{%- endmacro %}
+
+{# A name with a quieter line under it. #}
+{% macro person(name, note) %}
+<span class="d-flex align-items-center gap-3 lh-sm fw-semibold">
+  {{ avatar(name) }}
+  <span>{{ name }}<small class="d-block fw-normal text-body-secondary">{{ note }}</small></span>
+</span>
+{%- endmacro %}
+
+{% macro iconBox(name, tone="primary") %}
+<span class="icon-box bg-{{ tone }}-subtle text-{{ tone }}-emphasis">{{ icon(name) }}</span>
+{%- endmacro %}
+
+{% macro meter(value, max, color="chart-1") %}
+<div class="progress" aria-hidden="true">
+  <div class="progress-bar" style="width: {{ (value / max * 100) | round(1) }}%; background-color: var(--{{ color }})"></div>
+</div>
+{%- endmacro %}
+
+{% macro pageTitle(title, intro="") %}
+<header class="page-title">
+  <div>
+    <h1>{{ title }}</h1>
+    {% if intro %}<p>{{ intro }}</p>{% endif %}
+  </div>
+  {% if caller %}{{ caller() }}{% endif %}
+</header>
+{%- endmacro %}
+
+{# A label with its input. Any other attribute goes into `attributes`. #}
+{% macro field(id, label, type="text", hint="", error="", value="", attributes="") %}
+<label for="{{ id }}" class="form-label">{{ label }}</label>
+<input type="{{ type }}" id="{{ id }}" name="{{ id }}" value="{{ value }}" class="form-control"
+  {%- if hint %} aria-describedby="{{ id }}-hint"{% endif %}
+  {%- if error %} data-error="{{ error }}"{% endif %} {{ attributes | safe }}>
+{% if hint %}<div id="{{ id }}-hint" class="form-text">{{ hint }}</div>{% endif %}
+{%- endmacro %}

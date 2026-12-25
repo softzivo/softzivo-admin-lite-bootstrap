@@ -1,0 +1,46 @@
+{% set toDo = openOrders.length %}
+{% set menu = [
+  { title: "Work", links: [
+    { href: "index.html", label: "Overview", icon: "house" },
+    { href: "orders.html", folder: "orders/", label: "Orders", icon: "shopping-cart", count: toDo },
+    { href: "products.html", label: "Products", icon: "package" },
+    { href: "customers.html", label: "Customers", icon: "users" },
+    { href: "invoices.html", folder: "invoices/", label: "Invoices", icon: "file-text" },
+    { href: "deliveries.html", label: "Deliveries", icon: "calendar-days" }
+  ] },
+  { title: "More", links: [
+    { href: "reports.html", label: "Reports", icon: "chart-column" },
+    { href: "components.html", label: "Components", icon: "layout-grid" },
+    { href: "settings.html", label: "Settings", icon: "settings" }
+  ] }
+] %}
+<div class="menu offcanvas-lg offcanvas-start d-print-none" id="menu" tabindex="-1" aria-label="Menu">
+  <div class="d-flex align-items-center justify-content-between">
+    <a class="menu-logo" href="{{ root }}index.html">
+      <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+        <circle cx="12" cy="12" r="9.5" />
+        <circle cx="12" cy="12" r="2.2" fill="currentColor" />
+        <path d="M12 2.5v7.3M12 14.2v7.3M2.5 12h7.3M14.2 12h7.3" />
+      </svg>
+      Freewheel
+    </a>
+    <button class="btn btn-icon text-white d-lg-none" type="button" data-bs-dismiss="offcanvas" data-bs-target="#menu" aria-label="Close menu">{{ icon("x") }}</button>
+  </div>
+  <nav aria-label="Main">
+    {% for group in menu %}
+    <p class="menu-title">{{ group.title }}</p>
+    <ul class="nav nav-pills flex-column">
+      {% for link in group.links %}
+      {% set current = page == link.href or (link.folder and page.startsWith(link.folder)) %}
+      <li class="nav-item">
+        <a class="nav-link{{ ' active' if current }}" href="{{ root }}{{ link.href }}"{{ ' aria-current="page"' | safe if current }}>
+          {{ icon(link.icon) }}{{ link.label }}
+          {% if link.count %}<span class="menu-count">{{ link.count }}<span class="visually-hidden"> to deal with</span></span>{% endif %}
+        </a>
+      </li>
+      {% endfor %}
+    </ul>
+    {% endfor %}
+  </nav>
+  <p class="menu-note">Sample data. Nothing you do here is saved.</p>
+</div>

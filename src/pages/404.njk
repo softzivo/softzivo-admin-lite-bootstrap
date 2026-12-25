@@ -1,0 +1,14 @@
+{% extends "layouts/base.njk" %}
+
+{% block title %}Page not found{% endblock %}
+
+{% block body %}
+<main class="not-found">
+  <div>
+    <p class="not-found-number">404</p>
+    <h1 class="fs-3 fw-bold">This page isn’t on any shelf</h1>
+    <p class="mb-4 text-body-secondary">The address may be wrong, or the page was moved.</p>
+    <a class="btn btn-primary" href="{{ root }}index.html">Back to the overview</a>
+  </div>
+</main>
+{% endblock %}
