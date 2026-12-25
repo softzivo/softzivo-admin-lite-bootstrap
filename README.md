@@ -2,6 +2,10 @@
 
 An admin panel in plain HTML and Bootstrap 5.3: 15 pages, light and dark themes, charts without a chart library and no jQuery. The sample company sells bicycle parts.
 
+**[Live demo](https://demo.softzivo.com/admin-lite-bootstrap/)** · [Product page](https://softzivo.com/products/admin-lite-bootstrap)
+
+[![The overview of the panel, with sales, orders and a chart](.github/screenshot.png)](https://demo.softzivo.com/admin-lite-bootstrap/)
+
 Open `dist/index.html` in a browser. Nothing has to be installed.
 
 | Page in `dist` | What it shows |
@@ -52,6 +56,10 @@ Upload the `dist` folder to any host. Tell the host to show `404.html` for unkno
 ## Before you go live
 
 This is the front end only. The account forms have a `data-demo` attribute that accepts anything, and the pages are not protected. Remove the attribute, set the `action` of the form and add real authentication on your server first.
+
+## Other versions
+
+The same design is available for [Next.js](https://github.com/softzivo/softzivo-admin-lite), [Vue](https://github.com/softzivo/softzivo-admin-lite-vue) and [Angular](https://github.com/softzivo/softzivo-admin-lite-angular).
 
 ## License
 
